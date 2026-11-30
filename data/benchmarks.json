@@ -158,7 +158,7 @@
       "id": "enthusiast",
       "label": "4K 플래그십",
       "minCpuScore": 44,
-      "minGpuScore": 39,
+      "minGpuScore": 38,
       "minRamGb": 32,
       "targetRes": "4K Ultra"
     }
@@ -1153,7 +1153,7 @@
       "vramGb": 24,
       "boostGhz": 2.52,
       "score": 38,
-      "tier": "high"
+      "tier": "enthusiast"
     },
     {
       "id": "nvidia-rtx-5080",
@@ -1165,7 +1165,7 @@
       "brand": "NVIDIA",
       "vramGb": 16,
       "boostGhz": 2.62,
-      "score": 36,
+      "score": 35,
       "tier": "high"
     },
     {
@@ -1183,6 +1183,32 @@
       "tier": "high"
     },
     {
+      "id": "amd-rx-7900-xtx",
+      "name": "AMD Radeon RX 7900 XTX",
+      "aliases": [
+        "Radeon RX 7900 XTX",
+        "RX 7900 XTX"
+      ],
+      "brand": "AMD",
+      "vramGb": 24,
+      "boostGhz": 2.5,
+      "score": 33,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4080",
+      "name": "NVIDIA GeForce RTX 4080",
+      "aliases": [
+        "GeForce RTX 4080",
+        "RTX 4080"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.51,
+      "score": 33,
+      "tier": "high"
+    },
+    {
       "id": "nvidia-rtx-5070-ti",
       "name": "NVIDIA GeForce RTX 5070 Ti",
       "aliases": [
@@ -1196,16 +1222,97 @@
       "tier": "high"
     },
     {
-      "id": "amd-rx-7900-xtx",
-      "name": "AMD Radeon RX 7900 XTX",
+      "id": "amd-rx-9070-xt",
+      "name": "AMD Radeon RX 9070 XT",
       "aliases": [
-        "Radeon RX 7900 XTX",
-        "RX 7900 XTX"
+        "Radeon RX 9070 XT",
+        "RX 9070 XT"
       ],
       "brand": "AMD",
-      "vramGb": 24,
-      "boostGhz": 2.5,
+      "vramGb": 16,
+      "boostGhz": 2.97,
+      "score": 32,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4070-ti-super",
+      "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "aliases": [
+        "GeForce RTX 4070 Ti SUPER",
+        "RTX 4070 Ti SUPER",
+        "RTX 4070 Ti Super"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.61,
       "score": 31,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-5080-laptop",
+      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 5080 Laptop",
+        "RTX 5080 Laptop",
+        "RTX 5080 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.28,
+      "score": 31,
+      "tier": "high"
+    },
+    {
+      "id": "amd-rx-9070",
+      "name": "AMD Radeon RX 9070",
+      "aliases": [
+        "Radeon RX 9070",
+        "RX 9070"
+      ],
+      "brand": "AMD",
+      "vramGb": 16,
+      "boostGhz": 2.52,
+      "score": 30,
+      "tier": "high"
+    },
+    {
+      "id": "amd-rx-7900-xt",
+      "name": "AMD Radeon RX 7900 XT",
+      "aliases": [
+        "Radeon RX 7900 XT",
+        "RX 7900 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 20,
+      "boostGhz": 2.4,
+      "score": 30,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4070-ti",
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "aliases": [
+        "GeForce RTX 4070 Ti",
+        "RTX 4070 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.61,
+      "score": 30,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4090-laptop",
+      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4090 Laptop",
+        "RTX 4090 Laptop",
+        "RTX 4090 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.04,
+      "score": 30,
       "tier": "high"
     },
     {
@@ -1219,7 +1326,7 @@
       "brand": "NVIDIA",
       "vramGb": 12,
       "boostGhz": 2.48,
-      "score": 30,
+      "score": 29,
       "tier": "high"
     },
     {
@@ -1236,29 +1343,83 @@
       "tier": "high"
     },
     {
-      "id": "amd-rx-9070-xt",
-      "name": "AMD Radeon RX 9070 XT",
+      "id": "nvidia-rtx-3090",
+      "name": "NVIDIA GeForce RTX 3090",
       "aliases": [
-        "Radeon RX 9070 XT",
-        "RX 9070 XT"
+        "GeForce RTX 3090",
+        "RTX 3090"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 24,
+      "boostGhz": 1.7,
+      "score": 28,
+      "tier": "high"
+    },
+    {
+      "id": "amd-rx-7900-gre",
+      "name": "AMD Radeon RX 7900 GRE",
+      "aliases": [
+        "Radeon RX 7900 GRE",
+        "RX 7900 GRE"
       ],
       "brand": "AMD",
       "vramGb": 16,
-      "boostGhz": 2.97,
+      "boostGhz": 2.25,
       "score": 27,
       "tier": "mainstream"
     },
     {
-      "id": "amd-rx-9070",
-      "name": "AMD Radeon RX 9070",
+      "id": "nvidia-rtx-5070-ti-laptop",
+      "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
       "aliases": [
-        "Radeon RX 9070",
-        "RX 9070"
+        "GeForce RTX 5070 Ti Laptop",
+        "RTX 5070 Ti Laptop",
+        "RTX 5070 Ti Laptop GPU"
       ],
-      "brand": "AMD",
-      "vramGb": 16,
-      "boostGhz": 2.52,
-      "score": 25,
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.22,
+      "score": 27,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4070",
+      "name": "NVIDIA GeForce RTX 4070",
+      "aliases": [
+        "GeForce RTX 4070",
+        "RTX 4070"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.48,
+      "score": 26,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3080",
+      "name": "NVIDIA GeForce RTX 3080",
+      "aliases": [
+        "GeForce RTX 3080",
+        "RTX 3080"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 10,
+      "boostGhz": 1.71,
+      "score": 26,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4080-laptop",
+      "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4080 Laptop",
+        "RTX 4080 Laptop",
+        "RTX 4080 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.28,
+      "score": 26,
       "tier": "mainstream"
     },
     {
@@ -1271,7 +1432,21 @@
       "brand": "AMD",
       "vramGb": 16,
       "boostGhz": 2.43,
-      "score": 24,
+      "score": 25,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-6800-xt",
+      "name": "AMD Radeon RX 6800 XT",
+      "aliases": [
+        "Radeon RX 6800 XT",
+        "RX 6800 XT",
+        "6800 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 16,
+      "boostGhz": 2.25,
+      "score": 25,
       "tier": "mainstream"
     },
     {
@@ -1284,7 +1459,60 @@
       "brand": "NVIDIA",
       "vramGb": 16,
       "boostGhz": 2.57,
+      "score": 24,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-9060-xt",
+      "name": "AMD Radeon RX 9060 XT",
+      "aliases": [
+        "Radeon RX 9060 XT",
+        "RX 9060 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 16,
+      "boostGhz": 3.13,
       "score": 23,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-7700-xt",
+      "name": "AMD Radeon RX 7700 XT",
+      "aliases": [
+        "Radeon RX 7700 XT",
+        "RX 7700 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 12,
+      "boostGhz": 2.54,
+      "score": 23,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3070",
+      "name": "NVIDIA GeForce RTX 3070",
+      "aliases": [
+        "GeForce RTX 3070",
+        "RTX 3070"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.73,
+      "score": 22,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-2080-ti",
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "aliases": [
+        "GeForce RTX 2080 Ti",
+        "RTX 2080 Ti",
+        "2080 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 11,
+      "boostGhz": 1.55,
+      "score": 22,
       "tier": "mainstream"
     },
     {
@@ -1301,43 +1529,56 @@
       "tier": "mainstream"
     },
     {
-      "id": "amd-rx-9060-xt",
-      "name": "AMD Radeon RX 9060 XT",
+      "id": "nvidia-rtx-4060-ti",
+      "name": "NVIDIA GeForce RTX 4060 Ti",
       "aliases": [
-        "Radeon RX 9060 XT",
-        "RX 9060 XT"
+        "GeForce RTX 4060 Ti",
+        "RTX 4060 Ti"
       ],
-      "brand": "AMD",
-      "vramGb": 16,
-      "boostGhz": 3.13,
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.54,
+      "score": 21,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-5070-laptop",
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 5070 Laptop",
+        "RTX 5070 Laptop",
+        "RTX 5070 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.25,
+      "score": 21,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3060-ti",
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "aliases": [
+        "GeForce RTX 3060 Ti",
+        "RTX 3060 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.67,
       "score": 20,
       "tier": "mainstream"
     },
     {
-      "id": "nvidia-rtx-4060",
-      "name": "NVIDIA GeForce RTX 4060",
+      "id": "amd-rx-6700-xt",
+      "name": "AMD Radeon RX 6700 XT",
       "aliases": [
-        "GeForce RTX 4060",
-        "RTX 4060"
+        "Radeon RX 6700 XT",
+        "RX 6700 XT"
       ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 2.46,
-      "score": 19,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-4060-laptop",
-      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 4060 Laptop GPU",
-        "RTX 4060 Laptop GPU",
-        "RTX 4060 Laptop"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 2.37,
-      "score": 17,
+      "brand": "AMD",
+      "vramGb": 12,
+      "boostGhz": 2.58,
+      "score": 20,
       "tier": "mainstream"
     },
     {
@@ -1351,7 +1592,129 @@
       "brand": "NVIDIA",
       "vramGb": 8,
       "boostGhz": 2.31,
+      "score": 19,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-arc-b580",
+      "name": "Intel Arc B580",
+      "aliases": [
+        "Arc B580",
+        "B580"
+      ],
+      "brand": "Intel",
+      "vramGb": 12,
+      "boostGhz": 2.67,
+      "score": 19,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4070-laptop",
+      "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4070 Laptop",
+        "RTX 4070 Laptop",
+        "RTX 4070 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.18,
+      "score": 19,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4060",
+      "name": "NVIDIA GeForce RTX 4060",
+      "aliases": [
+        "GeForce RTX 4060",
+        "RTX 4060"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.46,
+      "score": 18,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3070-ti-laptop",
+      "name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+      "aliases": [
+        "GeForce RTX 3070 Ti Laptop",
+        "RTX 3070 Ti Laptop",
+        "RTX 3070 Ti Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.48,
+      "score": 18,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-5050",
+      "name": "NVIDIA GeForce RTX 5050",
+      "aliases": [
+        "GeForce RTX 5050",
+        "RTX 5050"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.57,
       "score": 17,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-gtx-1080-ti",
+      "name": "NVIDIA GeForce GTX 1080 Ti",
+      "aliases": [
+        "GeForce GTX 1080 Ti",
+        "GTX 1080 Ti",
+        "1080 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 11,
+      "boostGhz": 1.58,
+      "score": 17,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-arc-b570",
+      "name": "Intel Arc B570",
+      "aliases": [
+        "Arc B570",
+        "B570"
+      ],
+      "brand": "Intel",
+      "vramGb": 10,
+      "boostGhz": 2.5,
+      "score": 17,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-2070-super",
+      "name": "NVIDIA GeForce RTX 2070 SUPER",
+      "aliases": [
+        "GeForce RTX 2070 SUPER",
+        "RTX 2070 SUPER",
+        "RTX 2070S"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.77,
+      "score": 17,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4060-laptop",
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4060 Laptop GPU",
+        "RTX 4060 Laptop GPU",
+        "RTX 4060 Laptop"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.37,
+      "score": 16,
       "tier": "entry"
     },
     {
@@ -1364,7 +1727,7 @@
       "brand": "NVIDIA",
       "vramGb": 12,
       "boostGhz": 1.78,
-      "score": 17,
+      "score": 16,
       "tier": "entry"
     },
     {
@@ -1381,6 +1744,32 @@
       "tier": "entry"
     },
     {
+      "id": "amd-rx-6600-xt",
+      "name": "AMD Radeon RX 6600 XT",
+      "aliases": [
+        "Radeon RX 6600 XT",
+        "RX 6600 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 8,
+      "boostGhz": 2.59,
+      "score": 16,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-arc-a770",
+      "name": "Intel Arc A770",
+      "aliases": [
+        "Arc A770",
+        "A770"
+      ],
+      "brand": "Intel",
+      "vramGb": 16,
+      "boostGhz": 2.1,
+      "score": 16,
+      "tier": "entry"
+    },
+    {
       "id": "nvidia-rtx-5050-laptop",
       "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
       "aliases": [
@@ -1391,7 +1780,7 @@
       "brand": "NVIDIA",
       "vramGb": 8,
       "boostGhz": 2.4,
-      "score": 14,
+      "score": 15,
       "tier": "entry"
     },
     {
@@ -1408,6 +1797,60 @@
       "tier": "entry"
     },
     {
+      "id": "amd-rx-6600",
+      "name": "AMD Radeon RX 6600",
+      "aliases": [
+        "Radeon RX 6600",
+        "RX 6600"
+      ],
+      "brand": "AMD",
+      "vramGb": 8,
+      "boostGhz": 2.49,
+      "score": 14,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-3060-laptop",
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 3060 Laptop",
+        "RTX 3060 Laptop",
+        "RTX 3060 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.7,
+      "score": 14,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-arc-a580",
+      "name": "Intel Arc A580",
+      "aliases": [
+        "Arc A580",
+        "A580"
+      ],
+      "brand": "Intel",
+      "vramGb": 8,
+      "boostGhz": 1.7,
+      "score": 13,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-4050-laptop",
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4050 Laptop",
+        "RTX 4050 Laptop",
+        "RTX 4050 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 2.37,
+      "score": 13,
+      "tier": "entry"
+    },
+    {
       "id": "nvidia-rtx-3050",
       "name": "NVIDIA GeForce RTX 3050",
       "aliases": [
@@ -1417,7 +1860,35 @@
       "brand": "NVIDIA",
       "vramGb": 8,
       "boostGhz": 1.78,
-      "score": 13,
+      "score": 11,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1660-super",
+      "name": "NVIDIA GeForce GTX 1660 SUPER",
+      "aliases": [
+        "GeForce GTX 1660 SUPER",
+        "GTX 1660 SUPER",
+        "GTX 1660 Super"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.78,
+      "score": 11,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1070",
+      "name": "NVIDIA GeForce GTX 1070",
+      "aliases": [
+        "GeForce GTX 1070",
+        "GTX 1070",
+        "1070"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.68,
+      "score": 11,
       "tier": "entry"
     },
     {
@@ -1434,6 +1905,19 @@
       "tier": "entry"
     },
     {
+      "id": "nvidia-rtx-3050-6gb",
+      "name": "NVIDIA GeForce RTX 3050 6GB",
+      "aliases": [
+        "GeForce RTX 3050 6GB",
+        "RTX 3050 6GB"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.47,
+      "score": 9,
+      "tier": "entry"
+    },
+    {
       "id": "nvidia-gtx-1060",
       "name": "NVIDIA GeForce GTX 1060",
       "aliases": [
@@ -1445,6 +1929,19 @@
       "brand": "NVIDIA",
       "vramGb": 6,
       "boostGhz": 1.71,
+      "score": 8,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-rx-580",
+      "name": "AMD Radeon RX 580",
+      "aliases": [
+        "Radeon RX 580",
+        "RX 580"
+      ],
+      "brand": "AMD",
+      "vramGb": 8,
+      "boostGhz": 1.34,
       "score": 8,
       "tier": "entry"
     },
@@ -1489,503 +1986,6 @@
       "boostGhz": 1.8,
       "score": 4,
       "tier": "entry"
-    },
-    {
-      "id": "nvidia-rtx-4080",
-      "name": "NVIDIA GeForce RTX 4080",
-      "aliases": [
-        "GeForce RTX 4080",
-        "RTX 4080"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 16,
-      "boostGhz": 2.51,
-      "score": 33,
-      "tier": "high"
-    },
-    {
-      "id": "nvidia-rtx-4070-ti-super",
-      "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
-      "aliases": [
-        "GeForce RTX 4070 Ti SUPER",
-        "RTX 4070 Ti SUPER",
-        "RTX 4070 Ti Super"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 16,
-      "boostGhz": 2.61,
-      "score": 31,
-      "tier": "high"
-    },
-    {
-      "id": "amd-rx-7900-xt",
-      "name": "AMD Radeon RX 7900 XT",
-      "aliases": [
-        "Radeon RX 7900 XT",
-        "RX 7900 XT"
-      ],
-      "brand": "AMD",
-      "vramGb": 20,
-      "boostGhz": 2.4,
-      "score": 29,
-      "tier": "high"
-    },
-    {
-      "id": "nvidia-rtx-4070-ti",
-      "name": "NVIDIA GeForce RTX 4070 Ti",
-      "aliases": [
-        "GeForce RTX 4070 Ti",
-        "RTX 4070 Ti"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 12,
-      "boostGhz": 2.61,
-      "score": 29,
-      "tier": "high"
-    },
-    {
-      "id": "nvidia-rtx-3090",
-      "name": "NVIDIA GeForce RTX 3090",
-      "aliases": [
-        "GeForce RTX 3090",
-        "RTX 3090"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 24,
-      "boostGhz": 1.7,
-      "score": 28,
-      "tier": "high"
-    },
-    {
-      "id": "nvidia-rtx-4070",
-      "name": "NVIDIA GeForce RTX 4070",
-      "aliases": [
-        "GeForce RTX 4070",
-        "RTX 4070"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 12,
-      "boostGhz": 2.48,
-      "score": 26,
-      "tier": "mainstream"
-    },
-    {
-      "id": "amd-rx-7900-gre",
-      "name": "AMD Radeon RX 7900 GRE",
-      "aliases": [
-        "Radeon RX 7900 GRE",
-        "RX 7900 GRE"
-      ],
-      "brand": "AMD",
-      "vramGb": 16,
-      "boostGhz": 2.25,
-      "score": 26,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-3080",
-      "name": "NVIDIA GeForce RTX 3080",
-      "aliases": [
-        "GeForce RTX 3080",
-        "RTX 3080"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 10,
-      "boostGhz": 1.71,
-      "score": 25,
-      "tier": "mainstream"
-    },
-    {
-      "id": "amd-rx-7700-xt",
-      "name": "AMD Radeon RX 7700 XT",
-      "aliases": [
-        "Radeon RX 7700 XT",
-        "RX 7700 XT"
-      ],
-      "brand": "AMD",
-      "vramGb": 12,
-      "boostGhz": 2.54,
-      "score": 22,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-4060-ti",
-      "name": "NVIDIA GeForce RTX 4060 Ti",
-      "aliases": [
-        "GeForce RTX 4060 Ti",
-        "RTX 4060 Ti"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 2.54,
-      "score": 22,
-      "tier": "mainstream"
-    },
-    {
-      "id": "intel-arc-b580",
-      "name": "Intel Arc B580",
-      "aliases": [
-        "Arc B580",
-        "B580"
-      ],
-      "brand": "Intel",
-      "vramGb": 12,
-      "boostGhz": 2.67,
-      "score": 21,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-3070",
-      "name": "NVIDIA GeForce RTX 3070",
-      "aliases": [
-        "GeForce RTX 3070",
-        "RTX 3070"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 1.73,
-      "score": 20,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-3060-ti",
-      "name": "NVIDIA GeForce RTX 3060 Ti",
-      "aliases": [
-        "GeForce RTX 3060 Ti",
-        "RTX 3060 Ti"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 1.67,
-      "score": 18,
-      "tier": "mainstream"
-    },
-    {
-      "id": "amd-rx-6700-xt",
-      "name": "AMD Radeon RX 6700 XT",
-      "aliases": [
-        "Radeon RX 6700 XT",
-        "RX 6700 XT"
-      ],
-      "brand": "AMD",
-      "vramGb": 12,
-      "boostGhz": 2.58,
-      "score": 18,
-      "tier": "mainstream"
-    },
-    {
-      "id": "amd-rx-6600-xt",
-      "name": "AMD Radeon RX 6600 XT",
-      "aliases": [
-        "Radeon RX 6600 XT",
-        "RX 6600 XT"
-      ],
-      "brand": "AMD",
-      "vramGb": 8,
-      "boostGhz": 2.59,
-      "score": 16,
-      "tier": "entry"
-    },
-    {
-      "id": "amd-rx-6600",
-      "name": "AMD Radeon RX 6600",
-      "aliases": [
-        "Radeon RX 6600",
-        "RX 6600"
-      ],
-      "brand": "AMD",
-      "vramGb": 8,
-      "boostGhz": 2.49,
-      "score": 14,
-      "tier": "entry"
-    },
-    {
-      "id": "intel-arc-a580",
-      "name": "Intel Arc A580",
-      "aliases": [
-        "Arc A580",
-        "A580"
-      ],
-      "brand": "Intel",
-      "vramGb": 8,
-      "boostGhz": 1.7,
-      "score": 13,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-gtx-1660-super",
-      "name": "NVIDIA GeForce GTX 1660 SUPER",
-      "aliases": [
-        "GeForce GTX 1660 SUPER",
-        "GTX 1660 SUPER",
-        "GTX 1660 Super"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 6,
-      "boostGhz": 1.78,
-      "score": 11,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-rtx-4050-laptop",
-      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 4050 Laptop",
-        "RTX 4050 Laptop",
-        "RTX 4050 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 6,
-      "boostGhz": 2.37,
-      "score": 13,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-rtx-4070-laptop",
-      "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 4070 Laptop",
-        "RTX 4070 Laptop",
-        "RTX 4070 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 2.18,
-      "score": 19,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-3060-laptop",
-      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 3060 Laptop",
-        "RTX 3060 Laptop",
-        "RTX 3060 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 6,
-      "boostGhz": 1.7,
-      "score": 14,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-rtx-3070-ti-laptop",
-      "name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
-      "aliases": [
-        "GeForce RTX 3070 Ti Laptop",
-        "RTX 3070 Ti Laptop",
-        "RTX 3070 Ti Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 1.48,
-      "score": 18,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-4080-laptop",
-      "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 4080 Laptop",
-        "RTX 4080 Laptop",
-        "RTX 4080 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 12,
-      "boostGhz": 2.28,
-      "score": 26,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-4090-laptop",
-      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 4090 Laptop",
-        "RTX 4090 Laptop",
-        "RTX 4090 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 16,
-      "boostGhz": 2.04,
-      "score": 30,
-      "tier": "high"
-    },
-    {
-      "id": "nvidia-rtx-5070-laptop",
-      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 5070 Laptop",
-        "RTX 5070 Laptop",
-        "RTX 5070 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 2.25,
-      "score": 21,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-5070-ti-laptop",
-      "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
-      "aliases": [
-        "GeForce RTX 5070 Ti Laptop",
-        "RTX 5070 Ti Laptop",
-        "RTX 5070 Ti Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 12,
-      "boostGhz": 2.22,
-      "score": 26,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-5080-laptop",
-      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
-      "aliases": [
-        "GeForce RTX 5080 Laptop",
-        "RTX 5080 Laptop",
-        "RTX 5080 Laptop GPU"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 16,
-      "boostGhz": 2.28,
-      "score": 31,
-      "tier": "high"
-    },
-    {
-      "id": "nvidia-rtx-5050",
-      "name": "NVIDIA GeForce RTX 5050",
-      "aliases": [
-        "GeForce RTX 5050",
-        "RTX 5050"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 2.57,
-      "score": 16,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-rtx-3050-6gb",
-      "name": "NVIDIA GeForce RTX 3050 6GB",
-      "aliases": [
-        "GeForce RTX 3050 6GB",
-        "RTX 3050 6GB"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 6,
-      "boostGhz": 1.47,
-      "score": 10,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-gtx-1080-ti",
-      "name": "NVIDIA GeForce GTX 1080 Ti",
-      "aliases": [
-        "GeForce GTX 1080 Ti",
-        "GTX 1080 Ti",
-        "1080 Ti"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 11,
-      "boostGhz": 1.58,
-      "score": 15,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-gtx-1070",
-      "name": "NVIDIA GeForce GTX 1070",
-      "aliases": [
-        "GeForce GTX 1070",
-        "GTX 1070",
-        "1070"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 1.68,
-      "score": 11,
-      "tier": "entry"
-    },
-    {
-      "id": "amd-rx-580",
-      "name": "AMD Radeon RX 580",
-      "aliases": [
-        "Radeon RX 580",
-        "RX 580"
-      ],
-      "brand": "AMD",
-      "vramGb": 8,
-      "boostGhz": 1.34,
-      "score": 8,
-      "tier": "entry"
-    },
-    {
-      "id": "intel-arc-a770",
-      "name": "Intel Arc A770",
-      "aliases": [
-        "Arc A770",
-        "A770"
-      ],
-      "brand": "Intel",
-      "vramGb": 16,
-      "boostGhz": 2.1,
-      "score": 17,
-      "tier": "mainstream"
-    },
-    {
-      "id": "intel-arc-b570",
-      "name": "Intel Arc B570",
-      "aliases": [
-        "Arc B570",
-        "B570"
-      ],
-      "brand": "Intel",
-      "vramGb": 10,
-      "boostGhz": 2.5,
-      "score": 18,
-      "tier": "mainstream"
-    },
-    {
-      "id": "nvidia-rtx-2070-super",
-      "name": "NVIDIA GeForce RTX 2070 SUPER",
-      "aliases": [
-        "GeForce RTX 2070 SUPER",
-        "RTX 2070 SUPER",
-        "RTX 2070S"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 8,
-      "boostGhz": 1.77,
-      "score": 16,
-      "tier": "entry"
-    },
-    {
-      "id": "nvidia-rtx-2080-ti",
-      "name": "NVIDIA GeForce RTX 2080 Ti",
-      "aliases": [
-        "GeForce RTX 2080 Ti",
-        "RTX 2080 Ti",
-        "2080 Ti"
-      ],
-      "brand": "NVIDIA",
-      "vramGb": 11,
-      "boostGhz": 1.55,
-      "score": 20,
-      "tier": "mainstream"
-    },
-    {
-      "id": "amd-rx-6800-xt",
-      "name": "AMD Radeon RX 6800 XT",
-      "aliases": [
-        "Radeon RX 6800 XT",
-        "RX 6800 XT",
-        "6800 XT"
-      ],
-      "brand": "AMD",
-      "vramGb": 16,
-      "boostGhz": 2.25,
-      "score": 24,
-      "tier": "mainstream"
     }
   ],
   "games": [

@@ -27,6 +27,11 @@ create table if not exists public.user_specs (
   updated_at timestamptz default now()
 );
 
+-- 2-B. anon / authenticated 역할에 테이블 접근 권한 부여
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.app_users to anon, authenticated;
+grant select, insert, update on public.user_specs to anon, authenticated;
+
 -- 3. Row Level Security (RLS) 활성화
 alter table public.app_users enable row level security;
 alter table public.user_specs enable row level security;

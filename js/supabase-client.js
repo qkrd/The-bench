@@ -183,9 +183,11 @@
     var opts = options || {};
     var headers = {
       apikey: cfg.anonKey,
-      Authorization: "Bearer " + cfg.anonKey,
       Accept: "application/json"
     };
+    if (cfg.anonKey && cfg.anonKey.indexOf("sb_publishable_") !== 0 && cfg.anonKey.indexOf("sb_secret_") !== 0) {
+      headers.Authorization = "Bearer " + cfg.anonKey;
+    }
 
     if (opts.prefer) {
       headers.Prefer = opts.prefer;
