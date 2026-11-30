@@ -180,7 +180,7 @@
     var setupLinkEl = getEl("grow-setup-link");
     var modalDashLinkEl = getEl("grow-ending-dashboard-link");
     if (dashLinkEl) dashLinkEl.href = baseDashHref;
-    if (setupLinkEl) setupLinkEl.href = "setup.html" + querySuffix;
+    if (setupLinkEl) setupLinkEl.href = "spec-setup.html" + querySuffix;
     if (modalDashLinkEl) modalDashLinkEl.href = baseDashHref;
 
     var securityEl = getEl("grow-security-note");

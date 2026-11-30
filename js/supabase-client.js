@@ -178,9 +178,9 @@
     return sha256Fallback(utf8);
   }
 
-  async function restRequest(path, options) {
-    var cfg = getConfig();
-    var opts = options || {};
+  var PKCE_VERIFIER_STORAGE_KEY = "hw_oauth_pkce_verifier";
+
+  function buildApiHeaders(cfg, extraHeaders) {
     var headers = {
       apikey: cfg.anonKey,
       Accept: "application/json"
@@ -188,13 +188,28 @@
     if (cfg.anonKey && cfg.anonKey.indexOf("sb_publishable_") !== 0 && cfg.anonKey.indexOf("sb_secret_") !== 0) {
       headers.Authorization = "Bearer " + cfg.anonKey;
     }
+    if (extraHeaders && typeof extraHeaders === "object") {
+      Object.keys(extraHeaders).forEach(function (key) {
+        if (extraHeaders[key] !== undefined && extraHeaders[key] !== null) {
+          headers[key] = extraHeaders[key];
+        }
+      });
+    }
+    return headers;
+  }
+
+  async function restRequest(path, options) {
+    var cfg = getConfig();
+    var opts = options || {};
+    var extra = {};
 
     if (opts.prefer) {
-      headers.Prefer = opts.prefer;
+      extra.Prefer = opts.prefer;
     }
     if (opts.body !== undefined) {
-      headers["Content-Type"] = "application/json";
+      extra["Content-Type"] = "application/json";
     }
+    var headers = buildApiHeaders(cfg, extra);
 
     var response = await global.fetch(cfg.url + path, {
       method: opts.method || "GET",
@@ -537,6 +552,233 @@
     }
   }
 
+  function toBase64Url(bytes) {
+    var binary = "";
+    for (var i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  async function generatePkcePair() {
+    if (!global.crypto || !global.crypto.getRandomValues || !global.crypto.subtle || !global.TextEncoder) {
+      return null;
+    }
+    var randomBytes = new Uint8Array(32);
+    global.crypto.getRandomValues(randomBytes);
+    var verifier = toBase64Url(randomBytes);
+    var digest = await global.crypto.subtle.digest("SHA-256", new global.TextEncoder().encode(verifier));
+    var challenge = toBase64Url(new Uint8Array(digest));
+    return { verifier: verifier, challenge: challenge };
+  }
+
+  function writeSessionItem(key, value) {
+    try {
+      if (global.sessionStorage) {
+        global.sessionStorage.setItem(key, value);
+      }
+    } catch (_e) {
+      // Ignore sessionStorage errors
+    }
+  }
+
+  function readAndClearSessionItem(key) {
+    try {
+      if (!global.sessionStorage) return "";
+      var val = global.sessionStorage.getItem(key) || "";
+      global.sessionStorage.removeItem(key);
+      return val;
+    } catch (_e) {
+      return "";
+    }
+  }
+
+  function mapAuthUser(rawUser, fallbackProvider) {
+    var meta = (rawUser && rawUser.user_metadata) || {};
+    var appMeta = (rawUser && rawUser.app_metadata) || {};
+    var email = normalizeString(rawUser && rawUser.email);
+    var emailPrefix = email ? email.split("@")[0] : "";
+    var rawId = normalizeString(rawUser && rawUser.id).replace(/-/g, "");
+    var displayName = normalizeString(meta.full_name || meta.name || emailPrefix) || "Google 사용자";
+    var provider = normalizeString(appMeta.provider || fallbackProvider) || "google";
+
+    return {
+      id: (provider || "oauth") + "_" + (rawId ? rawId.slice(0, 12) : "user"),
+      name: displayName,
+      email: email,
+      provider: provider
+    };
+  }
+
+  async function fetchAuthUser(cfg, accessToken) {
+    var response = await global.fetch(cfg.url + "/auth/v1/user", {
+      method: "GET",
+      headers: buildApiHeaders(cfg, { Authorization: "Bearer " + accessToken })
+    });
+    var text = await response.text();
+    var payload = text ? JSON.parse(text) : null;
+    if (!response.ok || !payload || !payload.id) {
+      throw new Error((payload && (payload.msg || payload.error_description || payload.message)) || "사용자 정보를 불러오지 못했습니다.");
+    }
+    return payload;
+  }
+
+  async function startOAuthLogin(provider, redirectTo) {
+    var cleanProvider = normalizeString(provider || "google").toLowerCase();
+    if (!isConfigured()) {
+      return {
+        ok: false,
+        error: "Supabase가 연결되지 않았습니다. js/config.js 설정을 먼저 확인해 주세요."
+      };
+    }
+
+    var cfg = getConfig();
+    var redirectUrl =
+      normalizeString(redirectTo) ||
+      (global.location ? global.location.origin + global.location.pathname : "");
+
+    try {
+      var settingsRes = await global.fetch(cfg.url + "/auth/v1/settings", {
+        method: "GET",
+        headers: buildApiHeaders(cfg)
+      });
+      if (settingsRes.ok) {
+        var settings = await settingsRes.json();
+        if (settings && settings.external && settings.external[cleanProvider] === false) {
+          return {
+            ok: false,
+            error: "Supabase 대시보드 → Authentication → Providers에서 Google 로그인을 먼저 활성화해 주세요."
+          };
+        }
+      }
+    } catch (_err) {
+      // Settings pre-check failed; continue to authorize redirect
+    }
+
+    var authUrl =
+      cfg.url +
+      "/auth/v1/authorize?provider=" +
+      encodeURIComponent(cleanProvider) +
+      "&redirect_to=" +
+      encodeURIComponent(redirectUrl);
+
+    var pkce = await generatePkcePair();
+    if (pkce) {
+      writeSessionItem(PKCE_VERIFIER_STORAGE_KEY, pkce.verifier);
+      authUrl +=
+        "&code_challenge=" +
+        encodeURIComponent(pkce.challenge) +
+        "&code_challenge_method=s256";
+    }
+
+    if (global.location && typeof global.location.assign === "function") {
+      global.location.assign(authUrl);
+    }
+    return { ok: true, redirecting: true, url: authUrl };
+  }
+
+  async function consumeOAuthCallback() {
+    if (!global.location) {
+      return { handled: false, ok: false, user: null, error: null };
+    }
+
+    var searchParams = new URLSearchParams(global.location.search || "");
+    var hashStr = String(global.location.hash || "").replace(/^#/, "");
+    var hashParams = new URLSearchParams(hashStr);
+
+    var code = normalizeString(searchParams.get("code"));
+    var accessToken = normalizeString(hashParams.get("access_token"));
+    var oauthError = normalizeString(
+      searchParams.get("error_description") ||
+        hashParams.get("error_description") ||
+        searchParams.get("error") ||
+        hashParams.get("error")
+    );
+
+    if (!code && !accessToken && !oauthError) {
+      return { handled: false, ok: false, user: null, error: null };
+    }
+
+    if (global.history && typeof global.history.replaceState === "function") {
+      try {
+        global.history.replaceState(null, "", global.location.pathname || "/");
+      } catch (_e) {
+        // Ignore history errors
+      }
+    }
+
+    if (oauthError) {
+      return {
+        handled: true,
+        ok: false,
+        user: null,
+        mode: getMode(),
+        error: "소셜 로그인 취소 또는 오류: " + oauthError
+      };
+    }
+
+    if (!isConfigured()) {
+      return {
+        handled: true,
+        ok: false,
+        user: null,
+        mode: "local",
+        error: "Supabase 설정이 없어 소셜 로그인을 완료할 수 없습니다."
+      };
+    }
+
+    var cfg = getConfig();
+    var verifier = readAndClearSessionItem(PKCE_VERIFIER_STORAGE_KEY);
+
+    try {
+      var rawUser = null;
+      if (code) {
+        if (!verifier) {
+          throw new Error("인증 검증 정보(PKCE verifier)가 만료되었습니다. 다시 로그인해 주세요.");
+        }
+        var tokenRes = await global.fetch(cfg.url + "/auth/v1/token?grant_type=pkce", {
+          method: "POST",
+          headers: buildApiHeaders(cfg, { "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            auth_code: code,
+            code_verifier: verifier
+          })
+        });
+        var tokenText = await tokenRes.text();
+        var tokenPayload = tokenText ? JSON.parse(tokenText) : null;
+        if (!tokenRes.ok || !tokenPayload) {
+          throw new Error(
+            (tokenPayload && (tokenPayload.error_description || tokenPayload.msg || tokenPayload.message)) ||
+              "Google 토큰 교환에 실패했습니다."
+          );
+        }
+        rawUser = tokenPayload.user || (tokenPayload.access_token ? await fetchAuthUser(cfg, tokenPayload.access_token) : null);
+      } else if (accessToken) {
+        rawUser = await fetchAuthUser(cfg, accessToken);
+      }
+
+      if (!rawUser) {
+        throw new Error("Google 사용자 정보를 확인할 수 없습니다.");
+      }
+
+      return {
+        handled: true,
+        ok: true,
+        user: mapAuthUser(rawUser, "google"),
+        mode: "supabase",
+        error: null
+      };
+    } catch (err) {
+      return {
+        handled: true,
+        ok: false,
+        user: null,
+        mode: "supabase",
+        error: (err && err.message) || "Google 로그인 처리 중 오류가 발생했습니다."
+      };
+    }
+  }
+
   global.AppDB = {
     getConfig: getConfig,
     saveConfig: saveConfig,
@@ -545,6 +787,8 @@
     signUp: signUp,
     login: login,
     saveUserSpec: saveUserSpec,
-    loadUserSpec: loadUserSpec
+    loadUserSpec: loadUserSpec,
+    startOAuthLogin: startOAuthLogin,
+    consumeOAuthCallback: consumeOAuthCallback
   };
 })(window);

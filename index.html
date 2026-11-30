@@ -51,11 +51,23 @@
         <span>The Bench · 2026-11 Gaming Benchmark &amp; Real-time Monitor</span>
       </footer>
 
-      <!-- 로그인 모달 (admin / admin 지원) -->
+      <!-- 로그인 모달 (admin / admin 및 Google 로그인 지원) -->
       <div class="modal-overlay" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
         <div class="modal-card">
           <h2 id="login-title">로그인</h2>
           <p class="admin-hint">공용 계정: <strong>admin</strong> / <strong>admin</strong></p>
+
+          <button type="button" class="oauth-btn" id="google-login-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
+              <path fill="#34A853" d="M3.6 7.4l3.2 2.3C7.7 7.6 9.7 6 12 6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5c-3.7 0-6.9 2.1-8.4 4.9z"/>
+              <path fill="#FBBC05" d="M12 21.5c2.5 0 4.6-.8 6.2-2.3l-2.9-2.4c-.8.5-1.9.9-3.3.9-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.5c1.5 3.1 4.8 5.4 8.8 5.4z"/>
+              <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.2-1 2.2-2.1 2.9l2.9 2.4c1.7-1.6 2.9-4 2.9-7.6z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <div class="auth-divider"><span>or</span></div>
 
           <form action="pages/spec-setup.html" method="get" id="login-form">
             <div class="form-row">
@@ -92,44 +104,109 @@
         </div>
       </div>
 
-      <!-- 회원가입 모달 -->
+      <!-- 회원가입 모달 (GitHub 스타일 좌우 2단 분할) -->
       <div class="modal-overlay" id="signin-modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
-        <div class="modal-card">
-          <h2 id="signin-title">회원가입</h2>
-          <form id="signin-form">
-            <div class="form-row">
-              <label for="sign-name">Name</label>
-              <input type="text" id="sign-name" name="name" placeholder="사용자 이름" required>
+        <div class="modal-card auth-split-modal">
+          <aside class="auth-showcase-panel" aria-label="The Bench 주요 기능 안내">
+            <div>
+              <span class="auth-showcase-kicker">THE BENCH · 2026</span>
+              <h3 class="auth-showcase-title">Create your free account</h3>
+              <p class="auth-showcase-sub">
+                내 PC 사양을 저장하고 실제 벤치마크 순위, 17종 게임 호환성, 10점 PC 밸런스 게임을 한 번에 이용해 보세요.
+              </p>
+
+              <ul class="auth-feature-list">
+                <li>
+                  <span class="auth-feature-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong>DxDiag 자동 분석 &amp; 클라우드 저장</strong>
+                    <span>DxDiag.txt 파일 한 번만 올리면 계정에 사양이 자동 저장됩니다.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="auth-feature-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong>10단계 게이밍 등급 &amp; 순위 비교</strong>
+                    <span>CPU 58종 · GPU 64종 데이터베이스에서 내 PC 위치를 바로 확인합니다.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="auth-feature-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong>17종 인기 게임 사양 판정</strong>
+                    <span>로스트아크·배그·사이버펑크 등 게임별 실행 가능 여부를 진단합니다.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="auth-feature-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong>10점으로 내 PC 맞추기 (GROW)</strong>
+                    <span>4×4 밸런스 선택표로 5가지 엔딩과 추천 견적을 체험해 보세요.</span>
+                  </div>
+                </li>
+              </ul>
             </div>
 
-            <div class="form-row">
-              <label for="sign-id">Id</label>
-              <input type="text" id="sign-id" name="id" placeholder="사용할 아이디" required>
+            <div class="auth-showcase-badge">
+              <span>⚡ Powered by Supabase Cloud &amp; TechPowerUp Benchmark Scale</span>
+            </div>
+          </aside>
+
+          <div class="auth-form-panel">
+            <div class="auth-form-topbar">
+              <span>Already have an account?</span>
+              <button type="button" class="auth-link-btn" id="back-to-login-btn">Log in →</button>
+              <button type="button" class="auth-close-x" id="close-signin-btn" aria-label="닫기">×</button>
             </div>
 
-            <div class="form-row">
-              <label for="sign-email">E-mail</label>
-              <input type="email" id="sign-email" name="email" placeholder="user@example.com" required>
-            </div>
+            <h2 id="signin-title" class="auth-form-heading">Sign up for The Bench</h2>
 
-            <div class="form-row">
-              <label for="sign-pw">Pw</label>
-              <input type="password" id="sign-pw" name="pw" placeholder="비밀번호" autocomplete="new-password" required>
-            </div>
+            <button type="button" class="oauth-btn" id="google-signup-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
+                <path fill="#34A853" d="M3.6 7.4l3.2 2.3C7.7 7.6 9.7 6 12 6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5c-3.7 0-6.9 2.1-8.4 4.9z"/>
+                <path fill="#FBBC05" d="M12 21.5c2.5 0 4.6-.8 6.2-2.3l-2.9-2.4c-.8.5-1.9.9-3.3.9-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.5c1.5 3.1 4.8 5.4 8.8 5.4z"/>
+                <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.2-1 2.2-2.1 2.9l2.9 2.4c1.7-1.6 2.9-4 2.9-7.6z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
 
-            <div class="form-row">
-              <label for="sign-repw">Re-Pw</label>
-              <input type="password" id="sign-repw" name="repw" placeholder="비밀번호 확인" autocomplete="new-password" required>
-            </div>
+            <div class="auth-divider"><span>or</span></div>
 
-            <p class="form-feedback" id="signin-feedback"></p>
+            <form id="signin-form">
+              <div class="auth-field">
+                <label for="sign-email">Email*</label>
+                <input type="email" id="sign-email" name="email" placeholder="user@example.com" autocomplete="email" required>
+              </div>
 
-            <div class="modal-actions">
-              <button type="submit" class="box-btn primary">회원가입 완료</button>
-              <button type="button" class="box-btn" id="back-to-login-btn">로그인으로</button>
-              <button type="button" class="box-btn" id="close-signin-btn">닫기</button>
-            </div>
-          </form>
+              <div class="auth-field-row">
+                <div class="auth-field">
+                  <label for="sign-pw">Password*</label>
+                  <input type="password" id="sign-pw" name="pw" placeholder="비밀번호 입력" autocomplete="new-password" required>
+                </div>
+                <div class="auth-field">
+                  <label for="sign-repw">Confirm Password*</label>
+                  <input type="password" id="sign-repw" name="repw" placeholder="비밀번호 확인" autocomplete="new-password" required>
+                </div>
+              </div>
+
+              <div class="auth-field-row">
+                <div class="auth-field">
+                  <label for="sign-id">Username (ID)*</label>
+                  <input type="text" id="sign-id" name="id" placeholder="영문/숫자 아이디" autocomplete="username" required>
+                </div>
+                <div class="auth-field">
+                  <label for="sign-name">Display Name*</label>
+                  <input type="text" id="sign-name" name="name" placeholder="표시 이름 (닉네임)" autocomplete="name" required>
+                </div>
+              </div>
+              <span class="auth-field-hint">일반 가입 시 입력한 ID와 비밀번호로 언제든 다시 로그인할 수 있습니다.</span>
+
+              <p class="form-feedback" id="signin-feedback"></p>
+
+              <button type="submit" class="auth-submit-btn">Create account →</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
@@ -158,6 +235,8 @@
 
         const signinForm = document.getElementById("signin-form");
         const loginForm = document.getElementById("login-form");
+        const googleLoginBtn = document.getElementById("google-login-btn");
+        const googleSignupBtn = document.getElementById("google-signup-btn");
 
         function getLoggedInUser() {
           try {
@@ -213,8 +292,27 @@
         function openSigninModal() {
           loginModal.classList.remove("active");
           signinModal.classList.add("active");
-          document.getElementById("signin-feedback").textContent = "";
-          document.getElementById("sign-name").focus();
+          const fb = document.getElementById("signin-feedback");
+          fb.className = "form-feedback";
+          fb.textContent = "";
+          document.getElementById("sign-email").focus();
+        }
+
+        async function handleGoogleOAuth(btn, feedbackEl) {
+          if (feedbackEl) {
+            feedbackEl.className = "form-feedback";
+            feedbackEl.textContent = "Google 로그인 페이지로 연결 중...";
+          }
+          if (btn) btn.disabled = true;
+
+          const res = await window.AppDB.startOAuthLogin("google");
+          if (!res || !res.ok) {
+            if (btn) btn.disabled = false;
+            if (feedbackEl) {
+              feedbackEl.className = "form-feedback";
+              feedbackEl.textContent = (res && res.error) || "Google 로그인을 시작할 수 없습니다.";
+            }
+          }
         }
 
         openLoginBtn.addEventListener("click", () => openLoginModal());
@@ -224,6 +322,24 @@
 
         closeLoginBtn.addEventListener("click", () => loginModal.classList.remove("active"));
         closeSigninBtn.addEventListener("click", () => signinModal.classList.remove("active"));
+
+        loginModal.addEventListener("click", (event) => {
+          if (event.target === loginModal) loginModal.classList.remove("active");
+        });
+        signinModal.addEventListener("click", (event) => {
+          if (event.target === signinModal) signinModal.classList.remove("active");
+        });
+
+        if (googleLoginBtn) {
+          googleLoginBtn.addEventListener("click", () => {
+            handleGoogleOAuth(googleLoginBtn, document.getElementById("login-feedback"));
+          });
+        }
+        if (googleSignupBtn) {
+          googleSignupBtn.addEventListener("click", () => {
+            handleGoogleOAuth(googleSignupBtn, document.getElementById("signin-feedback"));
+          });
+        }
 
         logoutBtn.addEventListener("click", () => {
           clearLoggedInUser();
@@ -254,7 +370,7 @@
           feedback.className = "form-feedback";
 
           if (pw !== repw) {
-            feedback.textContent = "Pw와 Re-Pw가 일치하지 않습니다.";
+            feedback.textContent = "Password와 Confirm Password가 일치하지 않습니다.";
             document.getElementById("sign-repw").focus();
             return;
           }
@@ -295,6 +411,23 @@
         });
 
         refreshAuthUI();
+
+        (async function checkOAuthRedirect() {
+          if (!window.AppDB || typeof window.AppDB.consumeOAuthCallback !== "function") return;
+          const oauthRes = await window.AppDB.consumeOAuthCallback();
+          if (!oauthRes || !oauthRes.handled) return;
+          if (oauthRes.ok && oauthRes.user) {
+            setLoggedInUser(oauthRes.user);
+            refreshAuthUI();
+            if (heroSubline) {
+              heroSubline.textContent =
+                (oauthRes.user.name || oauthRes.user.id) +
+                "님 Google 로그인 완료! 아래 버튼을 눌러 스펙 입력 페이지로 이동하세요.";
+            }
+          } else if (oauthRes.error) {
+            openLoginModal(oauthRes.error);
+          }
+        })();
       })();
     </script>
   </body>
