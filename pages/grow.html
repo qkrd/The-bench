@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Bench · GROW — 고전 플래시 아케이드 스타일 PC 빌드 진화 게임">
+    <title>The Bench · GROW</title>
+    <link rel="stylesheet" href="../css/grow.css">
+  </head>
+  <body>
+    <div class="grow-shell">
+      <!-- 1. 상단 바 -->
+      <header class="grow-topbar">
+        <div class="grow-brand">
+          <a href="../index.html" class="grow-brand-link">The Bench · GROW</a>
+          <span class="grow-brand-badge">ARCADE</span>
+        </div>
+
+        <nav class="grow-nav-actions" aria-label="GROW 내비게이션">
+          <span id="grow-user-badge" class="grow-spec-pill">게스트</span>
+          <button type="button" class="arcade-btn warning small" id="open-dxdiag-modal-btn">
+            DxDiag.txt 빠른 업로드
+          </button>
+          <a href="dashboard.html" class="arcade-btn primary small" id="grow-dashboard-link">
+            벤치마킹 상세 보기
+          </a>
+          <a href="spec-setup.html" class="arcade-btn small" id="grow-setup-link">
+            스펙 설정
+          </a>
+        </nav>
+      </header>
+
+      <!-- 2. 10포인트 예산 HUD & 내 PC 스펙 바 -->
+      <section class="balance-hud-bar" aria-label="10포인트 예산 및 현재 사양">
+        <div class="balance-hud-top">
+          <div class="balance-budget-wrap">
+            <span id="balance-remaining-badge" class="grow-points-badge" aria-live="polite">
+              남은 포인트: 10 / 10 PT
+            </span>
+            <div id="balance-budget-pips" class="balance-budget-pips" aria-hidden="true"></div>
+          </div>
+          <div id="grow-spec-summary" class="grow-spec-summary">
+            <span class="grow-spec-pill">사양 불러오는 중...</span>
+          </div>
+        </div>
+
+        <div id="grow-security-note" class="grow-spec-pill" style="width: 100%; justify-content: flex-start; font-weight: 700; font-size: 0.78rem;">
+          보안 정책 확인 중...
+        </div>
+      </section>
+
+      <!-- 2-B. 한 줄 게임 규칙 배너 -->
+      <div class="grow-rule-banner" role="note" aria-label="게임 방법">
+        <span class="grow-rule-tag">HOW TO PLAY</span>
+        <span>총 10 포인트 예산 안에서 GPU · CPU · RAM · 파워/쿨링 각 행마다 1개씩(총 4개)을 고르세요! 내 PC 스펙과 비슷한 등급에는 <strong>내 PC</strong> 딱지가 표시되며, 배분 결과에 따라 5가지 엔딩과 추천 견적이 결정됩니다.</span>
+      </div>
+
+      <!-- 3. 4x4 밸런스 선택표 & 실시간 견적/도감 스테이지 -->
+      <main class="balance-main-grid">
+        <!-- 좌측: 4x4 밸런스 선택표 -->
+        <section class="grow-card balance-board-card" aria-label="10점으로 내 PC 맞추기 선택표">
+          <div class="grow-card-header">
+            <h2 class="grow-card-title">10점으로 내 PC 맞추기!</h2>
+            <span id="balance-selection-badge" class="grow-spec-pill">0 / 4 선택</span>
+          </div>
+
+          <div class="balance-table-scroll">
+            <div
+              id="balance-grid"
+              class="balance-table-grid"
+              role="grid"
+              aria-label="4행 4열 PC 부품 밸런스 선택표"
+            ></div>
+          </div>
+
+          <div class="balance-actions">
+            <button type="button" class="arcade-btn primary balance-submit-btn" id="balance-submit-btn" disabled>
+              결과 확인하기! (4개 선택 필요)
+            </button>
+            <div class="balance-actions-sub">
+              <button type="button" class="arcade-btn" id="balance-random-btn">랜덤 조합</button>
+              <button type="button" class="arcade-btn danger" id="balance-reset-btn">초기화</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 우측: 실시간 견적 미리보기 & 엔딩 도감 -->
+        <aside class="grow-side-stack" aria-label="실시간 견적 및 엔딩 도감">
+          <section class="grow-card">
+            <div class="grow-card-header">
+              <h2 class="grow-card-title">선택 조합 미리보기</h2>
+            </div>
+            <div id="balance-preview-list" class="balance-preview-list"></div>
+            <div id="balance-live-tier" class="balance-live-tier-box" aria-live="polite"></div>
+          </section>
+
+          <section class="grow-card">
+            <div class="grow-card-header">
+              <h2 class="grow-card-title">엔딩 도감</h2>
+              <span id="grow-ending-count" class="grow-spec-pill">발견 0 / 5</span>
+            </div>
+            <div id="grow-ending-grid" class="grow-ending-grid"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- 4-A. 엔딩 결과 모달 -->
+    <div id="grow-ending-modal" class="grow-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grow-ending-title">
+      <div class="grow-modal-card">
+        <div class="grow-modal-header">
+          <h2 id="grow-ending-title" class="grow-modal-title">빌드 완료!</h2>
+          <span id="grow-ending-rank" class="grow-brand-badge">RANK S</span>
+        </div>
+        <div class="grow-modal-body">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="grow-rp-badge">최종 RP <span id="grow-ending-rp">0</span></span>
+            <span id="grow-ending-badge-tag" class="grow-spec-pill">엔딩 달성</span>
+          </div>
+          <p id="grow-ending-reason" style="margin: 0;"></p>
+          <div id="grow-ending-recommend" class="grow-recommend-box" style="display: none;"></div>
+        </div>
+        <div class="grow-modal-actions">
+          <button type="button" class="arcade-btn small" id="close-ending-modal-btn">닫기</button>
+          <button type="button" class="arcade-btn warning" id="grow-ending-retry-btn">다시 도전하기</button>
+          <a href="dashboard.html" class="arcade-btn primary" id="grow-ending-dashboard-link">벤치마킹 상세 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-B. DxDiag 빠른 업로드 모달 -->
+    <div id="grow-dxdiag-modal" class="grow-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grow-dxdiag-modal-title">
+      <div class="grow-modal-card">
+        <div class="grow-modal-header">
+          <h2 id="grow-dxdiag-modal-title" class="grow-modal-title">DxDiag.txt 빠른 업로드</h2>
+          <button type="button" class="arcade-btn small" id="close-dxdiag-modal-btn">닫기</button>
+        </div>
+        <div class="grow-modal-body">
+          <p style="margin: 0;">
+            <code>Win + R</code> → <code>dxdiag</code> → <strong>[모든 정보 저장]</strong>으로 만든 <code>DxDiag.txt</code>를 올리면 즉시 내 PC 사양으로 반영됩니다.
+          </p>
+          <label for="grow-dxdiag-file-input" id="grow-dxdiag-dropzone" class="grow-file-drop">
+            <span>여기에 DxDiag.txt를 드래그 앤 드롭하거나 클릭해 선택하세요</span>
+            <span style="font-size: 0.78rem; color: var(--grow-ink-muted);">한국어·영어 Windows 형식 모두 지원</span>
+            <input type="file" id="grow-dxdiag-file-input" accept=".txt,text/plain" style="display: none;">
+          </label>
+          <p id="grow-dxdiag-feedback" style="margin: 0; font-weight: 800; font-size: 0.85rem;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 필수 스크립트 로드 순서 -->
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/spec-detector.js"></script>
+    <script src="../js/benchmark-compare.js"></script>
+    <script src="../js/grow-engine.js"></script>
+    <script src="../js/grow-ui.js"></script>
+  </body>
+</html>

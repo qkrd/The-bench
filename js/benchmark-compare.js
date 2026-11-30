@@ -243,15 +243,34 @@
     return fallback;
   }
 
-  function resolveTier(cpuScore, gpuScore, ramGb, tiers) {
+  function resolveTier(cpuScore, gpuScore, ramGb, tiers, gamingTiers) {
+    if (Array.isArray(gamingTiers) && gamingTiers.length > 0) {
+      var totalScore = Math.round(cpuScore * 0.4 + gpuScore * 0.6);
+      var sortedGaming = gamingTiers.slice().sort(function (a, b) {
+        return (a.minTotalScore || 0) - (b.minTotalScore || 0);
+      });
+      for (var g = sortedGaming.length - 1; g >= 0; g--) {
+        var gt = sortedGaming[g];
+        if (
+          totalScore >= (gt.minTotalScore || 0) &&
+          gpuScore >= (gt.minGpuScore || 0) &&
+          ramGb >= (gt.minRamGb || 0)
+        ) {
+          return gt;
+        }
+      }
+      return sortedGaming[0];
+    }
+
     if (!Array.isArray(tiers) || tiers.length === 0) {
       return {
-        id: "mainstream",
-        label: "FHD/QHD 주류 게이밍",
-        minCpuScore: 23,
-        minGpuScore: 17,
-        minRamGb: 16,
-        targetRes: "1440p 144Hz"
+        id: "entry-office",
+        rank: 1,
+        label: "사무·웹서핑 전용",
+        minCpuScore: 0,
+        minGpuScore: 0,
+        minRamGb: 0,
+        targetRes: "720p~1080p 사무"
       };
     }
 
@@ -502,7 +521,7 @@
     var maxCpuScore = getMaxScore(data.cpus, enthusiastTier.minCpuScore || 44);
     var maxGpuScore = getMaxScore(data.gpus, enthusiastTier.minGpuScore || 39);
 
-    var tier = resolveTier(cpuScore, gpuScore, ramGb, tiers);
+    var tier = resolveTier(cpuScore, gpuScore, ramGb, tiers, data.gamingTiers);
 
     var vsMainstream = {
       cpuRatioText: (cpuScore / (mainstreamTier.minCpuScore || 23)).toFixed(2) + "x",

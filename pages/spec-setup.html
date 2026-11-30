@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The bench — 내 PC 스펙 가져오기 및 DB 저장">
-    <title>The bench · 스펙 가져오기</title>
+    <meta name="description" content="The Bench — 내 PC 스펙 가져오기 및 DB 저장">
+    <title>The Bench · 스펙 가져오기</title>
     <link rel="stylesheet" href="../css/style.css">
   </head>
   <body>
@@ -12,21 +12,13 @@
       <!-- 상단 바 -->
       <header class="top-bar">
         <div class="brand-wrap">
-          <h1>The bench</h1>
+          <h1><a href="../index.html" class="brand-home-link">The Bench</a></h1>
           <p class="brand-subtitle">Step 1 · 내 PC 스펙 가져오기 및 DB 저장</p>
         </div>
 
         <div class="top-actions">
           <span id="user-badge" class="user-pill">접속 중</span>
-          <span id="db-status-badge" class="status-pill fallback">로컬 폴백(Supabase 미연결)</span>
-          <button type="button" class="box-btn small" id="theme-toggle-btn">라이트 모드</button>
-          <button type="button" class="icon-btn" id="open-db-config-btn" aria-label="Supabase DB 설정" title="Supabase DB 설정">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-          </button>
-          <a href="../index.html" class="box-btn small">로그인 화면</a>
+          <a href="dashboard.html" class="box-btn small" id="go-dashboard-link">벤치마킹 상세</a>
         </div>
       </header>
 
@@ -117,8 +109,9 @@
                 </div>
 
                 <div class="spec-form-actions">
-                  <button type="button" class="box-btn small" id="apply-spec-btn">저장 없이 인스펙터 열기</button>
-                  <button type="submit" class="box-btn primary small" id="save-spec-btn">DB에 저장 후 인스펙터 열기</button>
+                  <button type="button" class="box-btn small" id="apply-spec-btn">저장 없이 GROW 시작</button>
+                  <button type="submit" class="box-btn small" id="save-spec-btn">DB에 저장 후 GROW 시작</button>
+                  <button type="button" class="box-btn primary small" id="go-dashboard-btn">벤치마킹 상세</button>
                   <span class="form-feedback" id="save-spec-feedback" style="margin: 0; text-align: left;"></span>
                 </div>
               </form>
@@ -128,40 +121,8 @@
       </main>
 
       <footer class="page-footer">
-        <span>The bench · Step 1: Spec Import &amp; Storage</span>
-        <a href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer">Supabase REST API 가이드</a>
+        <span>The Bench · Step 1: Spec Import &amp; Storage</span>
       </footer>
-
-      <!-- Supabase 설정 모달 -->
-      <div class="modal-overlay" id="db-config-modal" role="dialog" aria-modal="true" aria-labelledby="db-config-title">
-        <div class="modal-card">
-          <h2 id="db-config-title">Supabase Cloud 설정</h2>
-          <p class="admin-hint">
-            URL과 Anon Key를 입력하면 클라우드 DB에 스펙을 동기화합니다. 비워두면 로컬 폴백으로 동작합니다.
-            <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Supabase 대시보드</a>
-          </p>
-
-          <form id="db-config-form">
-            <div class="form-row">
-              <label for="db-url-input">Project URL</label>
-              <input type="url" id="db-url-input" name="url" placeholder="https://xxxx.supabase.co">
-            </div>
-
-            <div class="form-row">
-              <label for="db-anon-input">Anon Key</label>
-              <input type="text" id="db-anon-input" name="anonKey" placeholder="eyJhbGciOi...">
-            </div>
-
-            <p class="form-feedback" id="db-config-feedback"></p>
-
-            <div class="modal-actions">
-              <button type="submit" class="box-btn primary" id="save-db-config-btn">저장</button>
-              <button type="button" class="box-btn" id="clear-db-config-btn">초기화</button>
-              <button type="button" class="box-btn" id="close-db-config-btn">닫기</button>
-            </div>
-          </form>
-        </div>
-      </div>
     </div>
 
     <script src="../js/config.js"></script>
@@ -174,76 +135,18 @@
         const userId = params.get("id") || "admin";
         const userName = params.get("name") || userId;
         document.getElementById("user-badge").textContent = "접속자: " + userName;
-
-        const dbStatusBadge = document.getElementById("db-status-badge");
-        const themeToggleBtn = document.getElementById("theme-toggle-btn");
-        const dbConfigModal = document.getElementById("db-config-modal");
+        const goDashboardLink = document.getElementById("go-dashboard-link");
+        if (goDashboardLink) {
+          goDashboardLink.href =
+            "dashboard.html?id=" + encodeURIComponent(userId) + "&name=" + encodeURIComponent(userName);
+        }
 
         let benchmarksData = null;
         let currentSourceType = "manual";
         let currentOsName = "Windows";
         let savedDbSpec = null;
 
-        // 1. 라이트/다크 테마 토글
-        function applyTheme(theme) {
-          const isLight = theme === "light";
-          document.body.classList.toggle("라이트테마", isLight);
-          themeToggleBtn.textContent = isLight ? "다크 모드" : "라이트 모드";
-        }
-        applyTheme(localStorage.getItem("hw_theme") || "dark");
-
-        themeToggleBtn.addEventListener("click", () => {
-          const next = document.body.classList.contains("라이트테마") ? "dark" : "light";
-          localStorage.setItem("hw_theme", next);
-          applyTheme(next);
-        });
-
-        // 2. Supabase 연결 상태 및 설정 모달
-        function refreshDbStatus() {
-          if (!window.AppDB) return;
-          const configured = window.AppDB.isConfigured();
-          dbStatusBadge.textContent = window.AppDB.getModeLabel();
-          dbStatusBadge.classList.toggle("cloud", configured);
-          dbStatusBadge.classList.toggle("fallback", !configured);
-        }
-
-        document.getElementById("open-db-config-btn").addEventListener("click", () => {
-          const cfg = window.AppDB ? window.AppDB.getConfig() : { url: "", anonKey: "" };
-          document.getElementById("db-url-input").value = cfg.url || "";
-          document.getElementById("db-anon-input").value = cfg.anonKey || "";
-          document.getElementById("db-config-feedback").textContent = "";
-          dbConfigModal.classList.add("active");
-          document.getElementById("db-url-input").focus();
-        });
-
-        document.getElementById("close-db-config-btn").addEventListener("click", () => {
-          dbConfigModal.classList.remove("active");
-        });
-
-        document.getElementById("clear-db-config-btn").addEventListener("click", () => {
-          if (window.AppDB) window.AppDB.saveConfig("", "");
-          document.getElementById("db-url-input").value = "";
-          document.getElementById("db-anon-input").value = "";
-          const fb = document.getElementById("db-config-feedback");
-          fb.className = "form-feedback success";
-          fb.textContent = "초기화 완료: 로컬 폴백 모드로 전환되었습니다.";
-          refreshDbStatus();
-        });
-
-        document.getElementById("db-config-form").addEventListener("submit", (event) => {
-          event.preventDefault();
-          const url = document.getElementById("db-url-input").value.trim();
-          const anonKey = document.getElementById("db-anon-input").value.trim();
-          if (window.AppDB) window.AppDB.saveConfig(url, anonKey);
-          refreshDbStatus();
-          const fb = document.getElementById("db-config-feedback");
-          fb.className = "form-feedback success";
-          fb.textContent = window.AppDB && window.AppDB.isConfigured()
-            ? "Supabase Cloud 설정이 저장되었습니다."
-            : "로컬 폴백 설정이 저장되었습니다.";
-        });
-
-        // 3. 스펙 폼 조작 및 인스펙터 창으로 이동
+        // 1. 스펙 폼 조작 및 인스펙터 창으로 이동
         function getFormSpec() {
           return {
             cpuName: document.getElementById("input-cpu-custom").value.trim(),
@@ -255,6 +158,12 @@
             sourceType: currentSourceType,
             updatedAt: new Date().toISOString()
           };
+        }
+
+        function goToGrow(specPayload) {
+          sessionStorage.setItem("hw_active_spec_" + userId, JSON.stringify(specPayload));
+          window.location.href =
+            "grow.html?id=" + encodeURIComponent(userId) + "&name=" + encodeURIComponent(userName);
         }
 
         function goToDashboard(specPayload) {
@@ -366,7 +275,7 @@
           currentSourceType = "manual";
         });
 
-        document.getElementById("apply-spec-btn").addEventListener("click", () => {
+        function getResolvedFormSpec() {
           const spec = getFormSpec();
           if (!spec.cpuName && document.getElementById("select-cpu").value) {
             spec.cpuName = document.getElementById("select-cpu").value;
@@ -374,7 +283,15 @@
           if (!spec.gpuName && document.getElementById("select-gpu").value) {
             spec.gpuName = document.getElementById("select-gpu").value;
           }
-          goToDashboard(spec);
+          return spec;
+        }
+
+        document.getElementById("apply-spec-btn").addEventListener("click", () => {
+          goToGrow(getResolvedFormSpec());
+        });
+
+        document.getElementById("go-dashboard-btn").addEventListener("click", () => {
+          goToDashboard(getResolvedFormSpec());
         });
 
         async function handleDxDiagFile(file) {
@@ -444,7 +361,7 @@
 
         document.getElementById("load-saved-spec-btn").addEventListener("click", () => {
           if (!savedDbSpec) return;
-          goToDashboard(savedDbSpec);
+          goToGrow(savedDbSpec);
         });
 
         document.getElementById("spec-save-form").addEventListener("submit", async (event) => {
@@ -452,7 +369,7 @@
           const fb = document.getElementById("save-spec-feedback");
           const spec = getFormSpec();
           if (!window.AppDB) {
-            goToDashboard(spec);
+            goToGrow(spec);
             return;
           }
 
@@ -462,8 +379,8 @@
           const res = await window.AppDB.saveUserSpec(userId, spec);
           if (res.ok) {
             fb.className = "form-feedback success";
-            fb.textContent = "저장 완료! 인스펙터 창으로 이동합니다.";
-            goToDashboard(res.spec || spec);
+            fb.textContent = "저장 완료! GROW 게임으로 이동합니다.";
+            goToGrow(res.spec || spec);
           } else {
             fb.className = "form-feedback";
             fb.textContent = res.error || "스펙 저장에 실패했습니다.";
@@ -471,7 +388,6 @@
         });
 
         async function initSetupPage() {
-          refreshDbStatus();
           try {
             const res = await fetch("../data/benchmarks.json");
             if (res.ok) {

@@ -168,19 +168,44 @@
     return 1;
   }
 
+  function sanitizeDxDiagResult(result) {
+    var src = result || {};
+    var safeThreads =
+      typeof src.cpuThreads === "number" && isFinite(src.cpuThreads) && src.cpuThreads > 0
+        ? Math.floor(src.cpuThreads)
+        : null;
+    var safeVram =
+      typeof src.gpuVramGb === "number" && isFinite(src.gpuVramGb) && src.gpuVramGb > 0
+        ? src.gpuVramGb
+        : null;
+    var safeRam =
+      typeof src.ramGb === "number" && isFinite(src.ramGb) && src.ramGb > 0
+        ? src.ramGb
+        : null;
+
+    return {
+      ok: Boolean(src.ok),
+      cpuName: typeof src.cpuName === "string" ? normalizeText(src.cpuName) : "",
+      cpuThreads: safeThreads,
+      gpuName: typeof src.gpuName === "string" ? normalizeText(src.gpuName) : "",
+      gpuVramGb: safeVram,
+      ramGb: safeRam,
+      osName: typeof src.osName === "string" ? normalizeText(src.osName) : "",
+      sourceType: "dxdiag",
+      error: typeof src.error === "string" ? src.error : ""
+    };
+  }
+
+  function getSecurityPolicyNotice() {
+    return "DxDiag.txt는 브라우저 메모리에서만 분석되며 서버로 전송되지 않습니다. PC 이름·사용자 계정·장치 ID 등 개인 식별 정보는 추출하지 않습니다.";
+  }
+
   function parseDxDiagText(text) {
-    var emptyResult = {
+    var emptyResult = sanitizeDxDiagResult({
       ok: false,
-      cpuName: "",
-      cpuThreads: null,
-      gpuName: "",
-      gpuVramGb: null,
-      ramGb: null,
-      osName: "",
-      systemModel: "",
       sourceType: "dxdiag",
       error: ""
-    };
+    });
 
     if (typeof text !== "string" || !text.trim()) {
       emptyResult.error = "DxDiag.txt 내용이 비어 있습니다.";
@@ -194,7 +219,6 @@
     var ramGb = null;
     var fallbackRamGb = null;
     var osName = "";
-    var systemModel = "";
     var displayDevices = [];
     var currentDevice = null;
     var inDisplaySection = false;
@@ -225,10 +249,9 @@
       var label = kv[1].trim();
       var value = kv[2].trim();
 
+      // 보안 정책: 개인 식별 가능성이 있는 항목(Machine name, User, System Model, Device ID, Driver Path 등)은 추출하지 않음
       if (/^(?:Operating System|운영 체제)$/i.test(label) && !osName) {
         osName = normalizeText(value);
-      } else if (/^(?:System Model|시스템 모델)$/i.test(label) && !systemModel) {
-        systemModel = normalizeText(value);
       } else if (/^(?:Processor|프로세서)$/i.test(label) && !cpuName) {
         var threadMatch = value.match(/\(\s*~?\s*(\d+)\s*(?:CPUs?|개\s*CPU|논리\s*프로세서)\s*\)/i);
         if (threadMatch) {
@@ -285,7 +308,7 @@
       return emptyResult;
     }
 
-    return {
+    return sanitizeDxDiagResult({
       ok: true,
       cpuName: cpuName,
       cpuThreads: cpuThreads,
@@ -293,10 +316,9 @@
       gpuVramGb: gpuVramGb,
       ramGb: ramGb,
       osName: osName,
-      systemModel: systemModel,
       sourceType: "dxdiag",
       error: ""
-    };
+    });
   }
 
   function extractModelNumbers(text) {
@@ -444,6 +466,8 @@
   global.SpecDetector = {
     detectBrowserSpecs: detectBrowserSpecs,
     parseDxDiagText: parseDxDiagText,
+    sanitizeDxDiagResult: sanitizeDxDiagResult,
+    getSecurityPolicyNotice: getSecurityPolicyNotice,
     getRecommendedOptions: getRecommendedOptions
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,1755 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Space+Grotesk:wght@600;700&display=swap");
+
+/* ==========================================================================
+   THE BENCH: PC GROW EDITION — Classic Flash Arcade Stylesheet
+   - Crisp vector-first UI: bold #1e293b outlines + solid hard shadows (no blur)
+   - High-contrast cheerful arcade palette inspired by classic GROW games
+   ========================================================================== */
+
+:root {
+  --grow-ink: #1e293b;
+  --grow-ink-muted: #475569;
+  --grow-bg: #fef9ef;
+  --grow-bg-sky: #e0f2fe;
+  --grow-surface: #ffffff;
+  --grow-surface-alt: #fffbeb;
+  --grow-surface-blue: #f0f9ff;
+
+  --grow-blue: #38bdf8;
+  --grow-blue-deep: #0284c7;
+  --grow-yellow: #facc15;
+  --grow-yellow-deep: #ca8a04;
+  --grow-green: #34d399;
+  --grow-green-deep: #059669;
+  --grow-coral: #fb7185;
+  --grow-coral-deep: #e11d48;
+  --grow-violet: #a78bfa;
+  --grow-violet-deep: #7c3aed;
+  --grow-orange: #fb923c;
+
+  --grow-border: 3px solid var(--grow-ink);
+  --grow-border-thin: 2.5px solid var(--grow-ink);
+  --grow-shadow: 0 5px 0 var(--grow-ink);
+  --grow-shadow-sm: 0 3px 0 var(--grow-ink);
+  --grow-shadow-xs: 0 2px 0 var(--grow-ink);
+  --grow-radius: 16px;
+  --grow-radius-sm: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Space Grotesk", "Noto Sans KR", "Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--grow-ink);
+  background-color: var(--grow-bg-sky);
+  /* Crisp non-blurry arcade graph-paper background */
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #e0f2fe 0%, #fef9ef 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg {
+  shape-rendering: geometricPrecision;
+}
+
+/* ==========================================================================
+   1. Shell & Top Bar
+   ========================================================================== */
+
+.grow-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 18px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grow-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--grow-surface);
+  border: var(--grow-border);
+  border-radius: var(--grow-radius);
+  box-shadow: var(--grow-shadow);
+}
+
+.grow-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--grow-ink);
+  text-decoration: none;
+}
+
+.grow-brand-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grow-brand-link:hover {
+  color: var(--grow-blue-deep);
+}
+
+.grow-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+  border: var(--grow-border-thin);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.grow-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   2. Arcade Buttons
+   ========================================================================== */
+
+.arcade-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--grow-ink);
+  background: var(--grow-surface);
+  border: var(--grow-border-thin);
+  border-radius: var(--grow-radius-sm);
+  box-shadow: 0 4px 0 var(--grow-ink);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.arcade-btn:hover:not(:disabled) {
+  background: var(--grow-surface-alt);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--grow-ink);
+}
+
+.arcade-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--grow-ink);
+}
+
+.arcade-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: 0 2px 0 var(--grow-ink);
+  transform: translateY(2px);
+}
+
+.arcade-btn.primary {
+  background: var(--grow-blue);
+  color: var(--grow-ink);
+}
+
+.arcade-btn.primary:hover:not(:disabled) {
+  background: #7dd3fc;
+}
+
+.arcade-btn.warning {
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+}
+
+.arcade-btn.warning:hover:not(:disabled) {
+  background: #fde047;
+}
+
+.arcade-btn.danger {
+  background: var(--grow-coral);
+  color: #ffffff;
+}
+
+.arcade-btn.danger:hover:not(:disabled) {
+  background: #fda4af;
+  color: var(--grow-ink);
+}
+
+.arcade-btn.small {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--grow-ink);
+}
+
+.arcade-btn.small:hover:not(:disabled) {
+  box-shadow: 0 4px 0 var(--grow-ink);
+}
+
+.arcade-btn.small:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--grow-ink);
+}
+
+/* ==========================================================================
+   3. Control Bar (Mode Selector, Spec Summary, RP Badge)
+   ========================================================================== */
+
+.grow-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--grow-surface-alt);
+  border: var(--grow-border);
+  border-radius: var(--grow-radius);
+  box-shadow: var(--grow-shadow-sm);
+}
+
+.grow-mode-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grow-mode-btn {
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--grow-ink);
+  background: var(--grow-surface);
+  border: var(--grow-border-thin);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.grow-mode-btn:hover {
+  background: var(--grow-surface-blue);
+}
+
+.grow-mode-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.grow-mode-btn.is-active {
+  background: var(--grow-green);
+  color: var(--grow-ink);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--grow-ink);
+}
+
+.grow-spec-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grow-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--grow-surface);
+  border: var(--grow-border-thin);
+  border-radius: 999px;
+  color: var(--grow-ink);
+}
+
+.grow-rp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  background: var(--grow-violet);
+  color: #ffffff;
+  border: var(--grow-border-thin);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.grow-stage-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.grow-points-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+  border: var(--grow-border-thin);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.grow-points-badge.is-empty {
+  background: var(--grow-coral);
+  color: #ffffff;
+}
+
+.grow-rule-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--grow-ink);
+  background: #fef08a;
+  border: var(--grow-border-thin);
+  border-radius: var(--grow-radius-sm);
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.grow-rule-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: var(--grow-blue);
+  color: var(--grow-ink);
+  border: 2px solid var(--grow-ink);
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   4. Main 3-Column Arcade Stage Grid
+   ========================================================================== */
+
+.grow-stage-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(380px, 1fr) 330px;
+  gap: 18px;
+  align-items: start;
+}
+
+.grow-card {
+  background: var(--grow-surface);
+  border: var(--grow-border);
+  border-radius: var(--grow-radius);
+  box-shadow: var(--grow-shadow);
+  padding: 16px;
+}
+
+.grow-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2.5px dashed rgba(30, 41, 59, 0.22);
+}
+
+.grow-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   5. Left Selection Panel (6 Parts)
+   ========================================================================== */
+
+.grow-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grow-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--grow-ink);
+  background: var(--grow-surface-blue);
+  border: var(--grow-border-thin);
+  border-radius: var(--grow-radius-sm);
+  box-shadow: 0 4px 0 var(--grow-ink);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.grow-item-btn:hover:not(:disabled):not(.is-max):not(.is-disabled):not(.is-used) {
+  background: #bae6fd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--grow-ink);
+}
+
+.grow-item-btn:active:not(:disabled):not(.is-max):not(.is-disabled):not(.is-used) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--grow-ink);
+}
+
+.grow-item-btn.is-max,
+.grow-item-btn.is-disabled,
+.grow-item-btn.is-used,
+.grow-item-btn:disabled {
+  background: #e2e8f0;
+  color: var(--grow-ink-muted);
+  box-shadow: 0 1px 0 var(--grow-ink);
+  transform: translateY(3px);
+  cursor: default;
+  opacity: 0.72;
+}
+
+.grow-item-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--grow-surface);
+  border: var(--grow-border-thin);
+  border-radius: 10px;
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.grow-item-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.grow-item-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.grow-item-name {
+  font-size: 0.94rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.grow-item-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--grow-ink-muted);
+}
+
+.grow-item-lv {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+  border: 2px solid var(--grow-ink);
+  border-radius: 8px;
+}
+
+.grow-item-btn.is-max .grow-item-lv,
+.grow-item-btn.is-used .grow-item-lv {
+  background: var(--grow-green);
+}
+
+/* ==========================================================================
+   6. Center PC Evolution Stage
+   ========================================================================== */
+
+.grow-canvas-card {
+  background: var(--grow-surface);
+  border: var(--grow-border);
+  border-radius: var(--grow-radius);
+  box-shadow: var(--grow-shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grow-pc-stage {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: #ecfeff;
+  background-image:
+    radial-gradient(circle, rgba(30, 41, 59, 0.11) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  border: var(--grow-border);
+  border-radius: var(--grow-radius-sm);
+  overflow: hidden;
+}
+
+.grow-pc-stage svg {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  display: block;
+}
+
+.grow-pc-stage svg [data-upgrade-item] {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.grow-pc-stage svg [data-upgrade-item]:hover {
+  transform: scale(1.03);
+  filter: brightness(1.08) drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+}
+
+.grow-pc-stage svg [data-upgrade-item]:active {
+  transform: scale(0.98);
+}
+
+.grow-pc-stage svg [data-upgrade-item].is-max,
+.grow-pc-stage svg [data-upgrade-item].is-disabled {
+  cursor: default;
+}
+
+.grow-pc-stage svg [data-upgrade-item].is-max:hover,
+.grow-pc-stage svg [data-upgrade-item].is-disabled:hover {
+  transform: none;
+  filter: none;
+}
+
+.grow-pc-stage.is-popping {
+  animation: growPop 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.grow-pc-stage.is-synergy {
+  animation: growSynergyFlash 0.65s ease;
+}
+
+.grow-stage-stalled-chip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--grow-ink);
+  background: #ffe4e6;
+  border: 2px solid var(--grow-ink);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+  animation: growPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.grow-stage-caption {
+  margin-top: 8px;
+  padding: 5px 14px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  background: var(--grow-surface);
+  border: var(--grow-border-thin);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+}
+
+/* Level Bars */
+.grow-level-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 12px 14px;
+  background: var(--grow-surface-alt);
+  border: var(--grow-border-thin);
+  border-radius: var(--grow-radius-sm);
+}
+
+.grow-lv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.grow-lv-row.is-stalled {
+  background: #fff1f2;
+  border-color: rgba(225, 29, 72, 0.35);
+}
+
+.grow-lv-row.is-upgraded,
+.grow-lv-row.is-tick-grown {
+  background: #dcfce7;
+  border-color: var(--grow-ink);
+  animation: growTickFlash 0.7s ease;
+}
+
+.grow-lv-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.grow-lv-label {
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.grow-lv-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.grow-lv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1.5px solid var(--grow-ink);
+  border-radius: 999px;
+}
+
+.grow-lv-badge.is-stalled {
+  background: #ffe4e6;
+  color: var(--grow-coral-deep);
+}
+
+.grow-lv-badge.is-max {
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+}
+
+.grow-lv-badge.is-tick {
+  background: var(--grow-green);
+  color: var(--grow-ink);
+  animation: growPop 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.grow-lv-pips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.grow-pip {
+  width: 16px;
+  height: 12px;
+  background: #ffffff;
+  border: 2px solid var(--grow-ink);
+  border-radius: 4px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.grow-pip.is-filled {
+  background: var(--grow-green);
+  animation: growPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.grow-pip.is-filled.is-max {
+  background: var(--grow-yellow);
+}
+
+.grow-stage-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   7. Right Side Stack: Diagnostic Log, Timeline, Ending Collection
+   ========================================================================== */
+
+.grow-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grow-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.grow-log-item {
+  padding: 9px 11px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
+  background: var(--grow-surface-blue);
+  border: 2px solid var(--grow-ink);
+  border-radius: 10px;
+  animation: growSlideIn 0.22s ease-out;
+}
+
+.grow-log-item.is-synergy {
+  background: #fef08a;
+  border-color: var(--grow-ink);
+  box-shadow: var(--grow-shadow-xs);
+  animation: growPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.grow-log-item.is-warn {
+  background: #ffe4e6;
+  border-color: var(--grow-ink);
+}
+
+/* Timeline */
+.grow-timeline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.grow-timeline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  background: var(--grow-yellow);
+  border: 2px solid var(--grow-ink);
+  border-radius: 999px;
+  box-shadow: var(--grow-shadow-xs);
+  animation: growPop 0.25s ease-out;
+}
+
+.grow-timeline-chip.is-empty {
+  background: #f1f5f9;
+  color: var(--grow-ink-muted);
+  border-style: dashed;
+  box-shadow: none;
+  animation: none;
+}
+
+/* Ending Collection Grid */
+.grow-ending-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grow-ending-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  padding: 10px 8px;
+  min-height: 76px;
+  background: #f1f5f9;
+  color: var(--grow-ink-muted);
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.grow-ending-card.is-unlocked {
+  background: #dcfce7;
+  color: var(--grow-ink);
+  border: 2.5px solid var(--grow-ink);
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.grow-ending-card.is-unlocked.is-secret {
+  background: #fef08a;
+}
+
+/* ==========================================================================
+   8. Modals (Ending Result & DxDiag Upload)
+   ========================================================================== */
+
+.grow-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.grow-modal-overlay.is-open {
+  display: flex;
+}
+
+.grow-modal-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--grow-surface);
+  border: 3.5px solid var(--grow-ink);
+  border-radius: 20px;
+  box-shadow: 0 8px 0 var(--grow-ink);
+  padding: 22px;
+  animation: growPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.grow-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2.5px dashed rgba(30, 41, 59, 0.22);
+}
+
+.grow-modal-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.grow-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.grow-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.grow-recommend-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--grow-surface-blue);
+  border: var(--grow-border-thin);
+  border-radius: var(--grow-radius-sm);
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.grow-recommend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grow-recommend-title {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--grow-ink);
+}
+
+.grow-recommend-score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--grow-ink);
+  background: var(--grow-yellow);
+  border: 2px solid var(--grow-ink);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 var(--grow-ink);
+}
+
+.grow-recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grow-recommend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  background: var(--grow-surface);
+  border: 2px solid var(--grow-ink);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(30, 41, 59, 0.14);
+}
+
+.grow-recommend-item.is-highlight {
+  background: var(--grow-surface-alt);
+}
+
+.grow-recommend-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--grow-ink-muted);
+}
+
+.grow-recommend-value {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--grow-ink);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.grow-recommend-sub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--grow-blue-deep);
+}
+
+@media (max-width: 520px) {
+  .grow-recommend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grow-textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--grow-ink);
+  background: var(--grow-surface-blue);
+  border: var(--grow-border-thin);
+  border-radius: var(--grow-radius-sm);
+  resize: vertical;
+}
+
+.grow-file-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px;
+  background: var(--grow-surface-alt);
+  border: 2.5px dashed var(--grow-ink);
+  border-radius: var(--grow-radius-sm);
+  text-align: center;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.grow-file-drop:hover {
+  background: #fef3c7;
+}
+
+/* ==========================================================================
+   9. Keyframe Animations
+   ========================================================================== */
+
+@keyframes growPop {
+  0% {
+    transform: scale(0.86);
+  }
+  55% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes growSynergyFlash {
+  0% {
+    background-color: #ecfeff;
+  }
+  35% {
+    background-color: #fef08a;
+  }
+  100% {
+    background-color: #ecfeff;
+  }
+}
+
+@keyframes growSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes growTickFlash {
+  0% {
+    background-color: #fde047;
+    transform: scale(1.02);
+  }
+  100% {
+    background-color: #dcfce7;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   10. Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .grow-stage-grid {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .grow-side-stack {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 820px) {
+  .grow-shell {
+    padding: 12px 12px 28px;
+  }
+
+  .grow-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grow-panel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grow-side-stack {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grow-pc-stage {
+    min-height: 320px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .grow-panel-list {
+    grid-template-columns: 1fr;
+  }
+
+  .grow-level-bars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   High-Resolution Illustrated Motherboard Stage & Clickable Hotspots
+   -------------------------------------------------------------------------- */
+.grow-mobo-board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: var(--grow-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eff6ff;
+  box-shadow: var(--grow-shadow-sm);
+}
+
+.grow-mobo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.grow-mobo-tier-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--grow-ink);
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 var(--grow-ink);
+  pointer-events: none;
+}
+
+.grow-hotspot {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px dashed rgba(30, 41, 59, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.grow-hotspot:hover:not(:disabled) {
+  border: 2.5px solid var(--grow-blue-deep);
+  background: rgba(56, 189, 248, 0.18);
+  transform: scale(1.03);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+  z-index: 5;
+}
+
+.grow-hotspot:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.grow-hotspot:disabled,
+.grow-hotspot.is-disabled {
+  cursor: default;
+  border-color: rgba(30, 41, 59, 0.18);
+}
+
+.grow-hotspot.is-just-upgraded {
+  animation: growPop 0.35s ease;
+}
+
+.grow-hotspot-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 2px solid var(--grow-ink);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--grow-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 var(--grow-ink);
+  pointer-events: none;
+}
+
+.grow-hotspot.is-max .grow-hotspot-tag {
+  background: var(--grow-yellow);
+}
+
+.grow-hotspot:hover:not(:disabled) .grow-hotspot-tag {
+  background: var(--grow-blue);
+}
+
+/* 각 부품 영역 배치 (%) */
+.grow-hotspot.pos-power {
+  top: 14%;
+  left: 11%;
+  width: 24%;
+  height: 36%;
+}
+
+.grow-hotspot.pos-cooling {
+  top: 19%;
+  left: 36%;
+  width: 27%;
+  height: 22%;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.grow-hotspot.pos-cpu {
+  top: 39%;
+  left: 36%;
+  width: 27%;
+  height: 15%;
+}
+
+.grow-hotspot.pos-ram {
+  top: 16%;
+  left: 65%;
+  width: 23%;
+  height: 38%;
+}
+
+.grow-hotspot.pos-gpu {
+  top: 57%;
+  left: 12%;
+  width: 60%;
+  height: 28%;
+}
+
+.grow-hotspot.pos-tuning {
+  top: 57%;
+  left: 73%;
+  width: 17%;
+  height: 28%;
+}
+
+/* --------------------------------------------------------------------------
+   Independent Part Illustration Slots (Method 1)
+   -------------------------------------------------------------------------- */
+.grow-mobo-img.is-backdrop {
+  opacity: 0.42;
+  filter: saturate(0.85);
+}
+
+.grow-slot-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 2.5px solid var(--grow-ink);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 0 var(--grow-ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.grow-slot-card.tier-2 {
+  border-color: var(--grow-blue-deep);
+  background: #f0f9ff;
+}
+
+.grow-slot-card.tier-3 {
+  border-color: var(--grow-violet-deep);
+  background: #faf5ff;
+  box-shadow: 0 3px 0 var(--grow-violet-deep), 0 0 12px rgba(167, 139, 250, 0.45);
+}
+
+.grow-slot-card:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 5px 0 var(--grow-ink);
+  z-index: 6;
+}
+
+.grow-slot-card:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--grow-ink);
+}
+
+.grow-slot-card:disabled,
+.grow-slot-card.is-disabled {
+  cursor: default;
+}
+
+.grow-slot-card.is-just-upgraded {
+  animation: growPop 0.38s ease;
+}
+
+.grow-slot-media {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grow-slot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.grow-slot-cpu-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.grow-slot-tag {
+  margin-top: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--grow-ink);
+  background: #ffffff;
+  color: var(--grow-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.grow-slot-card.is-max .grow-slot-tag {
+  background: var(--grow-yellow);
+}
+
+/* 각 부품 독립 슬롯 배치 (%) */
+.grow-slot-card.pos-power {
+  top: 10%;
+  left: 4%;
+  width: 26%;
+  height: 41%;
+}
+
+.grow-slot-card.pos-cooling {
+  top: 7%;
+  left: 33%;
+  width: 34%;
+  height: 28%;
+}
+
+.grow-slot-card.pos-cpu {
+  top: 37%;
+  left: 36%;
+  width: 28%;
+  height: 18%;
+}
+
+.grow-slot-card.pos-ram {
+  top: 10%;
+  left: 70%;
+  width: 26%;
+  height: 43%;
+}
+
+.grow-slot-card.pos-gpu {
+  top: 58%;
+  left: 5%;
+  width: 60%;
+  height: 36%;
+}
+
+.grow-slot-card.pos-tuning {
+  top: 58%;
+  left: 68%;
+  width: 28%;
+  height: 36%;
+}
+
+/* ==========================================================================
+   11. 10-Point 4x4 Balance Game Styles
+   ========================================================================== */
+
+.balance-hud-bar {
+  background: var(--grow-surface);
+  border: var(--grow-border);
+  border-radius: var(--grow-radius);
+  box-shadow: var(--grow-shadow);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.balance-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.balance-budget-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.balance-budget-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: var(--grow-surface-alt);
+  border: 2.5px solid var(--grow-ink);
+  border-radius: 999px;
+}
+
+.balance-pip {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--grow-ink);
+  background: var(--grow-yellow);
+  transition: transform 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.balance-pip.is-spent {
+  background: #cbd5e1;
+  opacity: 0.45;
+  transform: scale(0.82);
+}
+
+.balance-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+}
+
+.balance-board-card {
+  padding: 16px;
+}
+
+.balance-table-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.balance-table-grid {
+  display: grid;
+  grid-template-columns: 128px repeat(4, minmax(134px, 1fr));
+  border: 3px solid var(--grow-ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--grow-ink);
+  gap: 2.5px;
+  min-width: 674px;
+}
+
+.balance-corner-head,
+.balance-col-head,
+.balance-row-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  color: var(--grow-ink);
+  font-weight: 900;
+}
+
+.balance-corner-head {
+  background: #f8fafc;
+  font-size: 0.8rem;
+  color: var(--grow-ink-muted);
+}
+
+.balance-col-head {
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+
+.balance-col-head.cost-1 {
+  background: #fef9c3;
+}
+
+.balance-col-head.cost-2 {
+  background: #fef08a;
+}
+
+.balance-col-head.cost-3 {
+  background: #fde047;
+}
+
+.balance-col-head.cost-4 {
+  background: #fdba74;
+}
+
+.balance-row-head {
+  background: #e0f2fe;
+  gap: 3px;
+}
+
+.balance-row-head-name {
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.balance-row-head-role {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--grow-blue-deep);
+}
+
+.balance-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 8px 11px;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--grow-ink);
+  transition: background-color 0.14s ease, transform 0.12s ease, opacity 0.14s ease;
+}
+
+.balance-cell:hover:not(:disabled) {
+  background: #fffbeb;
+  transform: translateY(-1px);
+}
+
+.balance-cell.is-selected {
+  background: #fef08a;
+  box-shadow: inset 0 0 0 3.5px #0284c7;
+}
+
+.balance-cell.is-unaffordable,
+.balance-cell:disabled {
+  background: #f1f5f9;
+  opacity: 0.44;
+  cursor: not-allowed;
+  filter: grayscale(0.48);
+}
+
+.balance-cell-media {
+  width: 100%;
+  height: 76px;
+  border-radius: 8px;
+  border: 2px solid var(--grow-ink);
+  overflow: hidden;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.balance-cell-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.balance-cell-media svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.balance-cell-title {
+  font-size: 0.83rem;
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.balance-cell-desc {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--grow-ink-muted);
+  line-height: 1.32;
+  word-break: keep-all;
+}
+
+.balance-mypc-tag {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 2;
+  padding: 2px 6px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  background: #34d399;
+  color: #0f172a;
+  border: 1.8px solid var(--grow-ink);
+  border-radius: 999px;
+  box-shadow: 0 1.5px 0 var(--grow-ink);
+  pointer-events: none;
+}
+
+.balance-selected-tag {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  padding: 2px 6px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  background: #0284c7;
+  color: #ffffff;
+  border: 1.8px solid var(--grow-ink);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.balance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.balance-actions-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.balance-submit-btn {
+  flex: 1 1 230px;
+  padding: 12px 18px;
+  font-size: 0.96rem;
+  background: var(--grow-yellow);
+  color: var(--grow-ink);
+}
+
+.balance-submit-btn:not(:disabled) {
+  background: #34d399;
+}
+
+.balance-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.balance-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  background: #f8fafc;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  font-size: 0.83rem;
+}
+
+.balance-preview-item.is-filled {
+  background: var(--grow-surface-blue);
+  border: 2px solid var(--grow-ink);
+  box-shadow: var(--grow-shadow-xs);
+}
+
+.balance-preview-cat {
+  font-weight: 900;
+  color: var(--grow-ink);
+  white-space: nowrap;
+}
+
+.balance-preview-val {
+  font-weight: 700;
+  color: var(--grow-ink-muted);
+  text-align: right;
+  word-break: keep-all;
+}
+
+.balance-preview-item.is-filled .balance-preview-val {
+  color: var(--grow-ink);
+  font-weight: 800;
+}
+
+.balance-preview-cost {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: var(--grow-yellow);
+  border: 1.5px solid var(--grow-ink);
+  border-radius: 999px;
+}
+
+.balance-live-tier-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--grow-surface-alt);
+  border: 2.5px solid var(--grow-ink);
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--grow-ink);
+}
+
+@media (max-width: 1080px) {
+  .balance-main-grid {
+    grid-template-columns: 1fr;
+  }
+}

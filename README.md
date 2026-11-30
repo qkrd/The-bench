@@ -1,2 +1,2 @@
-# The bench
+# The Bench
 Final Term Web Programing Project

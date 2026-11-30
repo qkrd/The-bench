@@ -1,5 +1,134 @@
 {
   "updatedAt": "2026-11",
+  "sources": [
+    {
+      "name": "PassMark CPU Mark (High End CPUs)",
+      "description": "데스크톱·노트북 CPU 멀티/싱글 스레드 상대 성능 순위 차트 참고",
+      "url": "https://www.cpubenchmark.net/high_end_cpus.html"
+    },
+    {
+      "name": "PassMark GPU Benchmark (High End GPUs)",
+      "description": "NVIDIA · AMD · Intel GPU 상대 성능 점수 차트 참고",
+      "url": "https://www.videocardbenchmark.net/high_end_gpus.html"
+    },
+    {
+      "name": "UL Solutions 3DMark (Result Search)",
+      "description": "Time Spy · Steel Nomad 게이밍 그래픽·CPU 공식 벤치마크 점수 조회",
+      "url": "https://www.3dmark.com/search"
+    },
+    {
+      "name": "TechPowerUp GPU Specs Database",
+      "description": "GPU 클럭, VRAM 용량, 아키텍처 및 세대별 상세 사양 참고",
+      "url": "https://www.techpowerup.com/gpu-specs/"
+    },
+    {
+      "name": "Tom's Hardware GPU Hierarchy",
+      "description": "1080p · 1440p · 4K 해상도별 실제 게이밍 프레임 및 GPU 계층표 참고",
+      "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
+    }
+  ],
+  "gamingTiers": [
+    {
+      "id": "tier-1-office",
+      "rank": 1,
+      "label": "사무·웹서핑 전용",
+      "minTotalScore": 0,
+      "minGpuScore": 0,
+      "minRamGb": 0,
+      "targetRes": "720p~1080p 사무",
+      "reason": "내장 그래픽 또는 초저사양 구성으로 3D 게임보다 문서·웹·영상 용도에 적합합니다."
+    },
+    {
+      "id": "tier-2-casual",
+      "rank": 2,
+      "label": "캐주얼·저사양 게임",
+      "minTotalScore": 9,
+      "minGpuScore": 6,
+      "minRamGb": 8,
+      "targetRes": "1080p 낮음 30~60fps",
+      "reason": "가벼운 온라인·인디 게임은 가능하지만 최신 AAA 3D 게임은 옵션 타협이 크게 필요합니다."
+    },
+    {
+      "id": "tier-3-fhd-entry",
+      "rank": 3,
+      "label": "FHD 입문 게이밍",
+      "minTotalScore": 12,
+      "minGpuScore": 9,
+      "minRamGb": 8,
+      "targetRes": "1080p 중~낮음 60fps",
+      "reason": "구형·보급형 외장 GPU 기반으로 FHD 해상도에서 옵션을 낮춰 게이밍에 입문할 수 있습니다."
+    },
+    {
+      "id": "tier-4-fhd-basic",
+      "rank": 4,
+      "label": "FHD 실속 게이밍",
+      "minTotalScore": 16,
+      "minGpuScore": 13,
+      "minRamGb": 16,
+      "targetRes": "1080p 높음 60fps",
+      "reason": "16GB RAM과 중저가 외장 GPU로 대다수 게임을 FHD 60fps로 안정 구동합니다."
+    },
+    {
+      "id": "tier-5-fhd-main",
+      "rank": 5,
+      "label": "FHD 고주사율 게이밍",
+      "minTotalScore": 21,
+      "minGpuScore": 17,
+      "minRamGb": 16,
+      "targetRes": "1080p 144Hz",
+      "reason": "RTX 4060/5060급 이상 주류 사양으로 FHD 고주사율 및 경쟁 FPS 환경에 쾌적합니다."
+    },
+    {
+      "id": "tier-6-qhd-entry",
+      "rank": 6,
+      "label": "QHD 입문 게이밍",
+      "minTotalScore": 26,
+      "minGpuScore": 21,
+      "minRamGb": 16,
+      "targetRes": "1440p 60~100fps",
+      "reason": "QHD(1440p) 해상도 게이밍에 진입하는 구간으로 중~높음 옵션 플레이에 적합합니다."
+    },
+    {
+      "id": "tier-7-qhd-main",
+      "rank": 7,
+      "label": "QHD 주류 게이밍",
+      "minTotalScore": 31,
+      "minGpuScore": 25,
+      "minRamGb": 16,
+      "targetRes": "1440p 144Hz",
+      "reason": "QHD 고주사율 표준 게이밍 머신으로 최신 게임도 높은 프레임으로 즐길 수 있습니다."
+    },
+    {
+      "id": "tier-8-qhd-high",
+      "rank": 8,
+      "label": "QHD 하이엔드",
+      "minTotalScore": 35,
+      "minGpuScore": 29,
+      "minRamGb": 32,
+      "targetRes": "1440p Ultra 144Hz",
+      "reason": "32GB RAM과 상급 CPU·GPU 조합으로 QHD 울트라 옵션과 레이트레이싱을 여유롭게 소화합니다."
+    },
+    {
+      "id": "tier-9-4k-high",
+      "rank": 9,
+      "label": "4K 하이엔드",
+      "minTotalScore": 41,
+      "minGpuScore": 34,
+      "minRamGb": 32,
+      "targetRes": "4K 높음~Ultra 60fps+",
+      "reason": "RTX 4080 SUPER/5080급 이상 성능으로 4K 고해상도 고옵션 게이밍을 본격 지원합니다."
+    },
+    {
+      "id": "tier-10-4k-flagship",
+      "rank": 10,
+      "label": "4K 플래그십 마스터",
+      "minTotalScore": 46,
+      "minGpuScore": 38,
+      "minRamGb": 32,
+      "targetRes": "4K Ultra 120Hz+",
+      "reason": "현존 최상위 CPU·GPU 플래그십 조합으로 4K 울트라 고주사율과 고부하 작업까지 정복합니다."
+    }
+  ],
   "tiers": [
     {
       "id": "entry",
@@ -332,6 +461,671 @@
       "score": 20,
       "singleScore": 35,
       "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-5-5500",
+      "name": "AMD Ryzen 5 5500",
+      "aliases": [
+        "Ryzen 5 5500",
+        "5500"
+      ],
+      "brand": "AMD",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 16,
+      "boostGhz": 4.2,
+      "score": 17,
+      "singleScore": 28,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i3-12100f",
+      "name": "Intel Core i3-12100F",
+      "aliases": [
+        "Core i3-12100F",
+        "i3-12100F",
+        "12100F",
+        "12th Gen Intel(R) Core(TM) i3-12100F"
+      ],
+      "brand": "Intel",
+      "cores": 4,
+      "threads": 8,
+      "cacheMb": 12,
+      "boostGhz": 4.3,
+      "score": 15,
+      "singleScore": 32,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-5-3600",
+      "name": "AMD Ryzen 5 3600",
+      "aliases": [
+        "Ryzen 5 3600",
+        "3600"
+      ],
+      "brand": "AMD",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 32,
+      "boostGhz": 4.2,
+      "score": 15,
+      "singleScore": 25,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i5-10400f",
+      "name": "Intel Core i5-10400F",
+      "aliases": [
+        "Core i5-10400F",
+        "i5-10400F",
+        "10400F"
+      ],
+      "brand": "Intel",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 12,
+      "boostGhz": 4.3,
+      "score": 14,
+      "singleScore": 26,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i5-9400f",
+      "name": "Intel Core i5-9400F",
+      "aliases": [
+        "Core i5-9400F",
+        "i5-9400F",
+        "9400F"
+      ],
+      "brand": "Intel",
+      "cores": 6,
+      "threads": 6,
+      "cacheMb": 9,
+      "boostGhz": 4.1,
+      "score": 11,
+      "singleScore": 23,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-9-9950x",
+      "name": "AMD Ryzen 9 9950X",
+      "aliases": [
+        "Ryzen 9 9950X",
+        "9950X"
+      ],
+      "brand": "AMD",
+      "cores": 16,
+      "threads": 32,
+      "cacheMb": 64,
+      "boostGhz": 5.7,
+      "score": 66,
+      "singleScore": 47,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "intel-core-i9-13900k",
+      "name": "Intel Core i9-13900K",
+      "aliases": [
+        "Core i9-13900K",
+        "i9-13900K",
+        "13900K"
+      ],
+      "brand": "Intel",
+      "cores": 24,
+      "threads": 32,
+      "cacheMb": 36,
+      "boostGhz": 5.8,
+      "score": 56,
+      "singleScore": 45,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "amd-ryzen-9-9900x",
+      "name": "AMD Ryzen 9 9900X",
+      "aliases": [
+        "Ryzen 9 9900X",
+        "9900X"
+      ],
+      "brand": "AMD",
+      "cores": 12,
+      "threads": 24,
+      "cacheMb": 64,
+      "boostGhz": 5.6,
+      "score": 54,
+      "singleScore": 46,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "amd-ryzen-9-7900x",
+      "name": "AMD Ryzen 9 7900X",
+      "aliases": [
+        "Ryzen 9 7900X",
+        "7900X"
+      ],
+      "brand": "AMD",
+      "cores": 12,
+      "threads": 24,
+      "cacheMb": 64,
+      "boostGhz": 5.6,
+      "score": 48,
+      "singleScore": 41,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "intel-core-i7-13700k",
+      "name": "Intel Core i7-13700K",
+      "aliases": [
+        "Core i7-13700K",
+        "i7-13700K",
+        "13700K"
+      ],
+      "brand": "Intel",
+      "cores": 16,
+      "threads": 24,
+      "cacheMb": 30,
+      "boostGhz": 5.4,
+      "score": 43,
+      "singleScore": 42,
+      "tier": "high"
+    },
+    {
+      "id": "amd-ryzen-7-7700x",
+      "name": "AMD Ryzen 7 7700X",
+      "aliases": [
+        "Ryzen 7 7700X",
+        "7700X"
+      ],
+      "brand": "AMD",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 32,
+      "boostGhz": 5.4,
+      "score": 35,
+      "singleScore": 40,
+      "tier": "high"
+    },
+    {
+      "id": "amd-ryzen-9-5900x",
+      "name": "AMD Ryzen 9 5900X",
+      "aliases": [
+        "Ryzen 9 5900X",
+        "5900X"
+      ],
+      "brand": "AMD",
+      "cores": 12,
+      "threads": 24,
+      "cacheMb": 64,
+      "boostGhz": 4.8,
+      "score": 35,
+      "singleScore": 34,
+      "tier": "high"
+    },
+    {
+      "id": "intel-core-i5-13600k",
+      "name": "Intel Core i5-13600K",
+      "aliases": [
+        "Core i5-13600K",
+        "i5-13600K",
+        "13600K"
+      ],
+      "brand": "Intel",
+      "cores": 14,
+      "threads": 20,
+      "cacheMb": 24,
+      "boostGhz": 5.1,
+      "score": 33,
+      "singleScore": 40,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i5-12600k",
+      "name": "Intel Core i5-12600K",
+      "aliases": [
+        "Core i5-12600K",
+        "i5-12600K",
+        "12600K"
+      ],
+      "brand": "Intel",
+      "cores": 10,
+      "threads": 16,
+      "cacheMb": 20,
+      "boostGhz": 4.9,
+      "score": 28,
+      "singleScore": 37,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-ryzen-7-5800x",
+      "name": "AMD Ryzen 7 5800X",
+      "aliases": [
+        "Ryzen 7 5800X",
+        "5800X"
+      ],
+      "brand": "AMD",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 32,
+      "boostGhz": 4.7,
+      "score": 27,
+      "singleScore": 33,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-ryzen-5-7500f",
+      "name": "AMD Ryzen 5 7500F",
+      "aliases": [
+        "Ryzen 5 7500F",
+        "7500F"
+      ],
+      "brand": "AMD",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 32,
+      "boostGhz": 5,
+      "score": 26,
+      "singleScore": 38,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i5-14400f",
+      "name": "Intel Core i5-14400F",
+      "aliases": [
+        "Core i5-14400F",
+        "i5-14400F",
+        "14400F"
+      ],
+      "brand": "Intel",
+      "cores": 10,
+      "threads": 16,
+      "cacheMb": 20,
+      "boostGhz": 4.7,
+      "score": 26,
+      "singleScore": 39,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i3-14100f",
+      "name": "Intel Core i3-14100F",
+      "aliases": [
+        "Core i3-14100F",
+        "i3-14100F",
+        "14100F"
+      ],
+      "brand": "Intel",
+      "cores": 4,
+      "threads": 8,
+      "cacheMb": 12,
+      "boostGhz": 4.7,
+      "score": 17,
+      "singleScore": 35,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i3-13100f",
+      "name": "Intel Core i3-13100F",
+      "aliases": [
+        "Core i3-13100F",
+        "i3-13100F",
+        "13100F"
+      ],
+      "brand": "Intel",
+      "cores": 4,
+      "threads": 8,
+      "cacheMb": 12,
+      "boostGhz": 4.5,
+      "score": 16,
+      "singleScore": 34,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i5-11400f",
+      "name": "Intel Core i5-11400F",
+      "aliases": [
+        "Core i5-11400F",
+        "i5-11400F",
+        "11400F"
+      ],
+      "brand": "Intel",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 12,
+      "boostGhz": 4.4,
+      "score": 16,
+      "singleScore": 28,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-5-4500",
+      "name": "AMD Ryzen 5 4500",
+      "aliases": [
+        "Ryzen 5 4500",
+        "4500"
+      ],
+      "brand": "AMD",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 8,
+      "boostGhz": 4.1,
+      "score": 14,
+      "singleScore": 24,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i7-13700h",
+      "name": "Intel Core i7-13700H",
+      "aliases": [
+        "Core i7-13700H",
+        "i7-13700H",
+        "13700H"
+      ],
+      "brand": "Intel",
+      "cores": 14,
+      "threads": 20,
+      "cacheMb": 24,
+      "boostGhz": 5,
+      "score": 28,
+      "singleScore": 38,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i7-14700hx",
+      "name": "Intel Core i7-14700HX",
+      "aliases": [
+        "Core i7-14700HX",
+        "i7-14700HX",
+        "14700HX"
+      ],
+      "brand": "Intel",
+      "cores": 20,
+      "threads": 28,
+      "cacheMb": 33,
+      "boostGhz": 5.5,
+      "score": 41,
+      "singleScore": 42,
+      "tier": "high"
+    },
+    {
+      "id": "intel-core-i9-14900hx",
+      "name": "Intel Core i9-14900HX",
+      "aliases": [
+        "Core i9-14900HX",
+        "i9-14900HX",
+        "14900HX"
+      ],
+      "brand": "Intel",
+      "cores": 24,
+      "threads": 32,
+      "cacheMb": 36,
+      "boostGhz": 5.8,
+      "score": 46,
+      "singleScore": 45,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "intel-core-ultra-7-155h",
+      "name": "Intel Core Ultra 7 155H",
+      "aliases": [
+        "Core Ultra 7 155H",
+        "Ultra 7 155H",
+        "155H"
+      ],
+      "brand": "Intel",
+      "cores": 16,
+      "threads": 22,
+      "cacheMb": 24,
+      "boostGhz": 4.8,
+      "score": 27,
+      "singleScore": 37,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-ryzen-7-7840hs",
+      "name": "AMD Ryzen 7 7840HS",
+      "aliases": [
+        "Ryzen 7 7840HS",
+        "7840HS"
+      ],
+      "brand": "AMD",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 16,
+      "boostGhz": 5.1,
+      "score": 26,
+      "singleScore": 37,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-ryzen-9-7945hx",
+      "name": "AMD Ryzen 9 7945HX",
+      "aliases": [
+        "Ryzen 9 7945HX",
+        "7945HX"
+      ],
+      "brand": "AMD",
+      "cores": 16,
+      "threads": 32,
+      "cacheMb": 64,
+      "boostGhz": 5.4,
+      "score": 45,
+      "singleScore": 40,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "amd-ryzen-ai-9-hx-370",
+      "name": "AMD Ryzen AI 9 HX 370",
+      "aliases": [
+        "Ryzen AI 9 HX 370",
+        "HX 370",
+        "AI 9 HX 370"
+      ],
+      "brand": "AMD",
+      "cores": 12,
+      "threads": 24,
+      "cacheMb": 24,
+      "boostGhz": 5.1,
+      "score": 34,
+      "singleScore": 42,
+      "tier": "high"
+    },
+    {
+      "id": "intel-core-i7-10700k",
+      "name": "Intel Core i7-10700K",
+      "aliases": [
+        "Core i7-10700K",
+        "i7-10700K",
+        "10700K"
+      ],
+      "brand": "Intel",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 16,
+      "boostGhz": 5.1,
+      "score": 19,
+      "singleScore": 30,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-core-i7-11700k",
+      "name": "Intel Core i7-11700K",
+      "aliases": [
+        "Core i7-11700K",
+        "i7-11700K",
+        "11700K"
+      ],
+      "brand": "Intel",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 16,
+      "boostGhz": 5,
+      "score": 21,
+      "singleScore": 33,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-7-3700x",
+      "name": "AMD Ryzen 7 3700X",
+      "aliases": [
+        "Ryzen 7 3700X",
+        "3700X"
+      ],
+      "brand": "AMD",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 32,
+      "boostGhz": 4.4,
+      "score": 19,
+      "singleScore": 26,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-5-5600x",
+      "name": "AMD Ryzen 5 5600X",
+      "aliases": [
+        "Ryzen 5 5600X",
+        "5600X"
+      ],
+      "brand": "AMD",
+      "cores": 6,
+      "threads": 12,
+      "cacheMb": 32,
+      "boostGhz": 4.6,
+      "score": 22,
+      "singleScore": 34,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-ryzen-7-5800x3d",
+      "name": "AMD Ryzen 7 5800X3D",
+      "aliases": [
+        "Ryzen 7 5800X3D",
+        "5800X3D"
+      ],
+      "brand": "AMD",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 96,
+      "boostGhz": 4.5,
+      "score": 28,
+      "singleScore": 32,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i5-13500",
+      "name": "Intel Core i5-13500",
+      "aliases": [
+        "Core i5-13500",
+        "i5-13500",
+        "13500"
+      ],
+      "brand": "Intel",
+      "cores": 14,
+      "threads": 20,
+      "cacheMb": 24,
+      "boostGhz": 4.8,
+      "score": 29,
+      "singleScore": 38,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i7-12700k",
+      "name": "Intel Core i7-12700K",
+      "aliases": [
+        "Core i7-12700K",
+        "i7-12700K",
+        "12700K"
+      ],
+      "brand": "Intel",
+      "cores": 12,
+      "threads": 20,
+      "cacheMb": 25,
+      "boostGhz": 5,
+      "score": 32,
+      "singleScore": 39,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i9-12900k",
+      "name": "Intel Core i9-12900K",
+      "aliases": [
+        "Core i9-12900K",
+        "i9-12900K",
+        "12900K"
+      ],
+      "brand": "Intel",
+      "cores": 16,
+      "threads": 24,
+      "cacheMb": 30,
+      "boostGhz": 5.2,
+      "score": 37,
+      "singleScore": 40,
+      "tier": "high"
+    },
+    {
+      "id": "intel-core-ultra-9-285hx",
+      "name": "Intel Core Ultra 9 285HX",
+      "aliases": [
+        "Core Ultra 9 285HX",
+        "Ultra 9 285HX",
+        "285HX"
+      ],
+      "brand": "Intel",
+      "cores": 24,
+      "threads": 24,
+      "cacheMb": 36,
+      "boostGhz": 5.5,
+      "score": 52,
+      "singleScore": 48,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "intel-core-ultra-7-255hx",
+      "name": "Intel Core Ultra 7 255HX",
+      "aliases": [
+        "Core Ultra 7 255HX",
+        "Ultra 7 255HX",
+        "255HX"
+      ],
+      "brand": "Intel",
+      "cores": 20,
+      "threads": 20,
+      "cacheMb": 30,
+      "boostGhz": 5.2,
+      "score": 44,
+      "singleScore": 45,
+      "tier": "enthusiast"
+    },
+    {
+      "id": "amd-ryzen-7-8700f",
+      "name": "AMD Ryzen 7 8700F",
+      "aliases": [
+        "Ryzen 7 8700F",
+        "8700F"
+      ],
+      "brand": "AMD",
+      "cores": 8,
+      "threads": 16,
+      "cacheMb": 16,
+      "boostGhz": 5,
+      "score": 26,
+      "singleScore": 36,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-core-i5-13600kf",
+      "name": "Intel Core i5-13600KF",
+      "aliases": [
+        "Core i5-13600KF",
+        "i5-13600KF",
+        "13600KF"
+      ],
+      "brand": "Intel",
+      "cores": 14,
+      "threads": 20,
+      "cacheMb": 24,
+      "boostGhz": 5.1,
+      "score": 33,
+      "singleScore": 40,
+      "tier": "mainstream"
     }
   ],
   "gpus": [
@@ -599,6 +1393,599 @@
       "boostGhz": 2.4,
       "score": 14,
       "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-2060",
+      "name": "NVIDIA GeForce RTX 2060",
+      "aliases": [
+        "GeForce RTX 2060",
+        "RTX 2060"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.68,
+      "score": 14,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-3050",
+      "name": "NVIDIA GeForce RTX 3050",
+      "aliases": [
+        "GeForce RTX 3050",
+        "RTX 3050"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.78,
+      "score": 13,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1660",
+      "name": "NVIDIA GeForce GTX 1660",
+      "aliases": [
+        "GeForce GTX 1660",
+        "GTX 1660"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.78,
+      "score": 10,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1060",
+      "name": "NVIDIA GeForce GTX 1060",
+      "aliases": [
+        "GeForce GTX 1060",
+        "GTX 1060",
+        "GeForce GTX 1060 6GB",
+        "GTX 1060 6GB"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.71,
+      "score": 8,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1650",
+      "name": "NVIDIA GeForce GTX 1650",
+      "aliases": [
+        "GeForce GTX 1650",
+        "GTX 1650"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 4,
+      "boostGhz": 1.66,
+      "score": 7,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-uhd-graphics",
+      "name": "Intel UHD Graphics",
+      "aliases": [
+        "UHD Graphics",
+        "Intel(R) UHD Graphics",
+        "Intel HD Graphics",
+        "HD Graphics"
+      ],
+      "brand": "Intel",
+      "vramGb": 2,
+      "boostGhz": 1.15,
+      "score": 4,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-radeon-graphics",
+      "name": "AMD Radeon Graphics",
+      "aliases": [
+        "Radeon Graphics",
+        "AMD Radeon(TM) Graphics",
+        "Radeon Vega Graphics"
+      ],
+      "brand": "AMD",
+      "vramGb": 2,
+      "boostGhz": 1.8,
+      "score": 4,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-4080",
+      "name": "NVIDIA GeForce RTX 4080",
+      "aliases": [
+        "GeForce RTX 4080",
+        "RTX 4080"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.51,
+      "score": 33,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4070-ti-super",
+      "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "aliases": [
+        "GeForce RTX 4070 Ti SUPER",
+        "RTX 4070 Ti SUPER",
+        "RTX 4070 Ti Super"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.61,
+      "score": 31,
+      "tier": "high"
+    },
+    {
+      "id": "amd-rx-7900-xt",
+      "name": "AMD Radeon RX 7900 XT",
+      "aliases": [
+        "Radeon RX 7900 XT",
+        "RX 7900 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 20,
+      "boostGhz": 2.4,
+      "score": 29,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4070-ti",
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "aliases": [
+        "GeForce RTX 4070 Ti",
+        "RTX 4070 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.61,
+      "score": 29,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-3090",
+      "name": "NVIDIA GeForce RTX 3090",
+      "aliases": [
+        "GeForce RTX 3090",
+        "RTX 3090"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 24,
+      "boostGhz": 1.7,
+      "score": 28,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-4070",
+      "name": "NVIDIA GeForce RTX 4070",
+      "aliases": [
+        "GeForce RTX 4070",
+        "RTX 4070"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.48,
+      "score": 26,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-7900-gre",
+      "name": "AMD Radeon RX 7900 GRE",
+      "aliases": [
+        "Radeon RX 7900 GRE",
+        "RX 7900 GRE"
+      ],
+      "brand": "AMD",
+      "vramGb": 16,
+      "boostGhz": 2.25,
+      "score": 26,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3080",
+      "name": "NVIDIA GeForce RTX 3080",
+      "aliases": [
+        "GeForce RTX 3080",
+        "RTX 3080"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 10,
+      "boostGhz": 1.71,
+      "score": 25,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-7700-xt",
+      "name": "AMD Radeon RX 7700 XT",
+      "aliases": [
+        "Radeon RX 7700 XT",
+        "RX 7700 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 12,
+      "boostGhz": 2.54,
+      "score": 22,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4060-ti",
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "aliases": [
+        "GeForce RTX 4060 Ti",
+        "RTX 4060 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.54,
+      "score": 22,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-arc-b580",
+      "name": "Intel Arc B580",
+      "aliases": [
+        "Arc B580",
+        "B580"
+      ],
+      "brand": "Intel",
+      "vramGb": 12,
+      "boostGhz": 2.67,
+      "score": 21,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3070",
+      "name": "NVIDIA GeForce RTX 3070",
+      "aliases": [
+        "GeForce RTX 3070",
+        "RTX 3070"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.73,
+      "score": 20,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3060-ti",
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "aliases": [
+        "GeForce RTX 3060 Ti",
+        "RTX 3060 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.67,
+      "score": 18,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-6700-xt",
+      "name": "AMD Radeon RX 6700 XT",
+      "aliases": [
+        "Radeon RX 6700 XT",
+        "RX 6700 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 12,
+      "boostGhz": 2.58,
+      "score": 18,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-6600-xt",
+      "name": "AMD Radeon RX 6600 XT",
+      "aliases": [
+        "Radeon RX 6600 XT",
+        "RX 6600 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 8,
+      "boostGhz": 2.59,
+      "score": 16,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-rx-6600",
+      "name": "AMD Radeon RX 6600",
+      "aliases": [
+        "Radeon RX 6600",
+        "RX 6600"
+      ],
+      "brand": "AMD",
+      "vramGb": 8,
+      "boostGhz": 2.49,
+      "score": 14,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-arc-a580",
+      "name": "Intel Arc A580",
+      "aliases": [
+        "Arc A580",
+        "A580"
+      ],
+      "brand": "Intel",
+      "vramGb": 8,
+      "boostGhz": 1.7,
+      "score": 13,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1660-super",
+      "name": "NVIDIA GeForce GTX 1660 SUPER",
+      "aliases": [
+        "GeForce GTX 1660 SUPER",
+        "GTX 1660 SUPER",
+        "GTX 1660 Super"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.78,
+      "score": 11,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-4050-laptop",
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4050 Laptop",
+        "RTX 4050 Laptop",
+        "RTX 4050 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 2.37,
+      "score": 13,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-4070-laptop",
+      "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4070 Laptop",
+        "RTX 4070 Laptop",
+        "RTX 4070 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.18,
+      "score": 19,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-3060-laptop",
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 3060 Laptop",
+        "RTX 3060 Laptop",
+        "RTX 3060 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.7,
+      "score": 14,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-3070-ti-laptop",
+      "name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+      "aliases": [
+        "GeForce RTX 3070 Ti Laptop",
+        "RTX 3070 Ti Laptop",
+        "RTX 3070 Ti Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.48,
+      "score": 18,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4080-laptop",
+      "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4080 Laptop",
+        "RTX 4080 Laptop",
+        "RTX 4080 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.28,
+      "score": 26,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-4090-laptop",
+      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 4090 Laptop",
+        "RTX 4090 Laptop",
+        "RTX 4090 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.04,
+      "score": 30,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-5070-laptop",
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 5070 Laptop",
+        "RTX 5070 Laptop",
+        "RTX 5070 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.25,
+      "score": 21,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-5070-ti-laptop",
+      "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "aliases": [
+        "GeForce RTX 5070 Ti Laptop",
+        "RTX 5070 Ti Laptop",
+        "RTX 5070 Ti Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 12,
+      "boostGhz": 2.22,
+      "score": 26,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-5080-laptop",
+      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "aliases": [
+        "GeForce RTX 5080 Laptop",
+        "RTX 5080 Laptop",
+        "RTX 5080 Laptop GPU"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 16,
+      "boostGhz": 2.28,
+      "score": 31,
+      "tier": "high"
+    },
+    {
+      "id": "nvidia-rtx-5050",
+      "name": "NVIDIA GeForce RTX 5050",
+      "aliases": [
+        "GeForce RTX 5050",
+        "RTX 5050"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 2.57,
+      "score": 16,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-3050-6gb",
+      "name": "NVIDIA GeForce RTX 3050 6GB",
+      "aliases": [
+        "GeForce RTX 3050 6GB",
+        "RTX 3050 6GB"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 6,
+      "boostGhz": 1.47,
+      "score": 10,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1080-ti",
+      "name": "NVIDIA GeForce GTX 1080 Ti",
+      "aliases": [
+        "GeForce GTX 1080 Ti",
+        "GTX 1080 Ti",
+        "1080 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 11,
+      "boostGhz": 1.58,
+      "score": 15,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-gtx-1070",
+      "name": "NVIDIA GeForce GTX 1070",
+      "aliases": [
+        "GeForce GTX 1070",
+        "GTX 1070",
+        "1070"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.68,
+      "score": 11,
+      "tier": "entry"
+    },
+    {
+      "id": "amd-rx-580",
+      "name": "AMD Radeon RX 580",
+      "aliases": [
+        "Radeon RX 580",
+        "RX 580"
+      ],
+      "brand": "AMD",
+      "vramGb": 8,
+      "boostGhz": 1.34,
+      "score": 8,
+      "tier": "entry"
+    },
+    {
+      "id": "intel-arc-a770",
+      "name": "Intel Arc A770",
+      "aliases": [
+        "Arc A770",
+        "A770"
+      ],
+      "brand": "Intel",
+      "vramGb": 16,
+      "boostGhz": 2.1,
+      "score": 17,
+      "tier": "mainstream"
+    },
+    {
+      "id": "intel-arc-b570",
+      "name": "Intel Arc B570",
+      "aliases": [
+        "Arc B570",
+        "B570"
+      ],
+      "brand": "Intel",
+      "vramGb": 10,
+      "boostGhz": 2.5,
+      "score": 18,
+      "tier": "mainstream"
+    },
+    {
+      "id": "nvidia-rtx-2070-super",
+      "name": "NVIDIA GeForce RTX 2070 SUPER",
+      "aliases": [
+        "GeForce RTX 2070 SUPER",
+        "RTX 2070 SUPER",
+        "RTX 2070S"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 8,
+      "boostGhz": 1.77,
+      "score": 16,
+      "tier": "entry"
+    },
+    {
+      "id": "nvidia-rtx-2080-ti",
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "aliases": [
+        "GeForce RTX 2080 Ti",
+        "RTX 2080 Ti",
+        "2080 Ti"
+      ],
+      "brand": "NVIDIA",
+      "vramGb": 11,
+      "boostGhz": 1.55,
+      "score": 20,
+      "tier": "mainstream"
+    },
+    {
+      "id": "amd-rx-6800-xt",
+      "name": "AMD Radeon RX 6800 XT",
+      "aliases": [
+        "Radeon RX 6800 XT",
+        "RX 6800 XT",
+        "6800 XT"
+      ],
+      "brand": "AMD",
+      "vramGb": 16,
+      "boostGhz": 2.25,
+      "score": 24,
+      "tier": "mainstream"
     }
   ],
   "games": [
@@ -641,6 +2028,102 @@
       "reqCpuScore": 32,
       "reqGpuScore": 26,
       "reqRamGb": 32
+    },
+    {
+      "id": "league-of-legends",
+      "title": "리그 오브 레전드 (LoL)",
+      "genre": "MOBA",
+      "reqCpuScore": 10,
+      "reqGpuScore": 6,
+      "reqRamGb": 8
+    },
+    {
+      "id": "overwatch-2",
+      "title": "오버워치 2 (Overwatch 2)",
+      "genre": "팀 기반 하이퍼 FPS",
+      "reqCpuScore": 15,
+      "reqGpuScore": 11,
+      "reqRamGb": 16
+    },
+    {
+      "id": "lost-ark",
+      "title": "로스트아크 (LOST ARK)",
+      "genre": "쿼터뷰 MMORPG",
+      "reqCpuScore": 18,
+      "reqGpuScore": 14,
+      "reqRamGb": 16
+    },
+    {
+      "id": "cyberpunk-2077",
+      "title": "사이버펑크 2077 (Cyberpunk 2077)",
+      "genre": "AAA 오픈월드 RPG",
+      "reqCpuScore": 24,
+      "reqGpuScore": 21,
+      "reqRamGb": 16
+    },
+    {
+      "id": "gta-v-enhanced",
+      "title": "GTA V 인핸스드 (GTA V Enhanced)",
+      "genre": "오픈월드 액션",
+      "reqCpuScore": 18,
+      "reqGpuScore": 15,
+      "reqRamGb": 16
+    },
+    {
+      "id": "black-myth-wukong",
+      "title": "검은 신화: 오공 (Black Myth: Wukong)",
+      "genre": "액션 RPG",
+      "reqCpuScore": 24,
+      "reqGpuScore": 21,
+      "reqRamGb": 16
+    },
+    {
+      "id": "apex-legends",
+      "title": "에이펙스 레전드 (Apex Legends)",
+      "genre": "배틀로얄 FPS",
+      "reqCpuScore": 15,
+      "reqGpuScore": 12,
+      "reqRamGb": 16
+    },
+    {
+      "id": "elden-ring",
+      "title": "엘든 링 (Elden Ring)",
+      "genre": "오픈월드 액션 RPG",
+      "reqCpuScore": 19,
+      "reqGpuScore": 16,
+      "reqRamGb": 16
+    },
+    {
+      "id": "palworld",
+      "title": "팰월드 (Palworld)",
+      "genre": "오픈월드 생존 크래프팅",
+      "reqCpuScore": 20,
+      "reqGpuScore": 17,
+      "reqRamGb": 16
+    },
+    {
+      "id": "maple-story",
+      "title": "메이플스토리 (MapleStory)",
+      "genre": "2D 횡스크롤 MMORPG",
+      "reqCpuScore": 11,
+      "reqGpuScore": 5,
+      "reqRamGb": 8
+    },
+    {
+      "id": "fc-online",
+      "title": "FC 온라인 (EA SPORTS FC Online)",
+      "genre": "스포츠 / 축구",
+      "reqCpuScore": 12,
+      "reqGpuScore": 8,
+      "reqRamGb": 8
+    },
+    {
+      "id": "path-of-exile-2",
+      "title": "패스 오브 엑자일 2 (Path of Exile 2)",
+      "genre": "핵 앤 슬래시 ARPG",
+      "reqCpuScore": 22,
+      "reqGpuScore": 18,
+      "reqRamGb": 16
     }
   ]
 }

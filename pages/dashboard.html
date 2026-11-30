@@ -3,32 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The bench — CPU-Z 스타일 시스템 사양 분석 및 실시간 하드웨어 모니터">
-    <title>The bench · Dashboard</title>
+    <meta name="description" content="The Bench — CPU-Z 스타일 시스템 사양 분석 및 실시간 하드웨어 모니터">
+    <title>The Bench · Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
   </head>
   <body>
     <div class="dashboard-shell">
-      <!-- 상단 바: 사용자 배지, DB 연결 상태, 테마 전환, Supabase 설정 -->
+      <!-- 상단 바: 사용자 배지, 페이지 이동 -->
       <header class="top-bar">
         <div class="brand-wrap">
-          <h1>The bench</h1>
+          <h1><a href="../index.html" class="brand-home-link">The Bench</a></h1>
           <p class="brand-subtitle">2026-11 Gaming Benchmark &amp; System Inspector</p>
         </div>
 
         <div class="top-actions">
           <span id="user-badge" class="user-pill">접속 중</span>
-          <span id="db-status-badge" class="status-pill fallback">로컬 폴백(Supabase 미연결)</span>
-          <button type="button" class="box-btn small" id="theme-toggle-btn">라이트 모드</button>
-          <button type="button" class="icon-btn" id="open-db-config-btn" aria-label="Supabase DB 설정" title="Supabase DB 설정">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-          </button>
-          <button type="button" class="box-btn small" id="refresh-btn">새로고침</button>
+          <button type="button" class="box-btn small is-hidden" id="toggle-grow-spec-btn">내 PC 스펙 보기</button>
+          <a href="grow.html" class="box-btn primary small" id="go-grow-link">GROW 게임</a>
           <a href="spec-setup.html" class="box-btn small" id="go-setup-link">스펙 다시 가져오기</a>
-          <a href="../index.html" class="box-btn small">로그인 화면</a>
         </div>
       </header>
 
@@ -37,29 +29,27 @@
         <section class="cpuz-window" id="inspector-section" aria-label="시스템 사양 및 벤치마크 인스펙터">
           <div class="cpuz-titlebar">
             <span class="cpuz-title">SPEC INSPECTOR · v2026.11</span>
-            <span id="status-text" class="cpuz-sync-status">측정 중...</span>
+            <span id="status-text" class="cpuz-sync-status">2026-11 정적 벤치마크 분석</span>
           </div>
 
           <!-- CSS-Only 라디오 탭 컨트롤 (:checked ~) -->
-          <input type="radio" name="cpuz-tab" id="tab-cpu" class="cpuz-radio" checked>
-          <input type="radio" name="cpuz-tab" id="tab-graphics" class="cpuz-radio">
-          <input type="radio" name="cpuz-tab" id="tab-memory" class="cpuz-radio">
-          <input type="radio" name="cpuz-tab" id="tab-monitor" class="cpuz-radio">
+          <input type="radio" name="cpuz-tab" id="tab-specs" class="cpuz-radio" checked>
+          <input type="radio" name="cpuz-tab" id="tab-ranking" class="cpuz-radio">
           <input type="radio" name="cpuz-tab" id="tab-compare" class="cpuz-radio">
+          <input type="radio" name="cpuz-tab" id="tab-sources" class="cpuz-radio">
 
           <nav class="cpuz-tab-bar" aria-label="인스펙터 탭">
-            <label for="tab-cpu">CPU</label>
-            <label for="tab-graphics">Graphics</label>
-            <label for="tab-memory">Memory</label>
-            <label for="tab-monitor">Monitor</label>
+            <label for="tab-specs">Specs</label>
+            <label for="tab-ranking">Ranking</label>
             <label for="tab-compare">Compare</label>
+            <label for="tab-sources">Sources</label>
           </nav>
 
           <div class="cpuz-panels">
-            <!-- 1. CPU 탭 -->
-            <div class="cpuz-panel" id="panel-cpu">
+            <!-- 1. Specs 통합 탭 (CPU + Graphics + Memory) -->
+            <div class="cpuz-panel" id="panel-specs">
               <fieldset class="cpuz-group">
-                <legend>Processor</legend>
+                <legend>CPU · Processor</legend>
                 <div class="cpuz-grid">
                   <div class="cpuz-row full">
                     <span class="cpuz-label">Name</span>
@@ -85,11 +75,11 @@
               </fieldset>
 
               <fieldset class="cpuz-group">
-                <legend>Live Telemetry &amp; Source</legend>
+                <legend>CPU · Benchmark Standing &amp; Source</legend>
                 <div class="cpuz-grid">
                   <div class="cpuz-row">
-                    <span class="cpuz-label">CPU Utilization</span>
-                    <div class="cpuz-value" id="cpuz-cpu-usage">측정 중...</div>
+                    <span class="cpuz-label">Rank &amp; Percentile</span>
+                    <div class="cpuz-value" id="cpuz-cpu-usage">계산 중...</div>
                   </div>
                   <div class="cpuz-row">
                     <span class="cpuz-label">Detection Source</span>
@@ -97,12 +87,9 @@
                   </div>
                 </div>
               </fieldset>
-            </div>
 
-            <!-- 2. Graphics 탭 -->
-            <div class="cpuz-panel" id="panel-graphics">
               <fieldset class="cpuz-group">
-                <legend>Display Device Selection</legend>
+                <legend>GPU · Display Device</legend>
                 <div class="cpuz-grid">
                   <div class="cpuz-row full">
                     <span class="cpuz-label">Name</span>
@@ -121,17 +108,14 @@
                     <div class="cpuz-value" id="cpuz-gpu-clock">-</div>
                   </div>
                   <div class="cpuz-row full">
-                    <span class="cpuz-label">Live Utilization</span>
-                    <div class="cpuz-value" id="cpuz-gpu-usage">측정 중...</div>
+                    <span class="cpuz-label">Rank &amp; Percentile</span>
+                    <div class="cpuz-value" id="cpuz-gpu-usage">계산 중...</div>
                   </div>
                 </div>
               </fieldset>
-            </div>
 
-            <!-- 3. Memory 탭 -->
-            <div class="cpuz-panel" id="panel-memory">
               <fieldset class="cpuz-group">
-                <legend>Memory Slot Selection</legend>
+                <legend>Memory · Slot Selection</legend>
                 <div class="cpuz-grid">
                   <div class="cpuz-row">
                     <label class="cpuz-label" for="memory-slot-select">Slot</label>
@@ -159,11 +143,11 @@
               </fieldset>
 
               <fieldset class="cpuz-group">
-                <legend>System Memory &amp; Usage</legend>
+                <legend>Memory · System Memory &amp; Readiness</legend>
                 <div class="cpuz-grid">
                   <div class="cpuz-row">
-                    <span class="cpuz-label">Live Usage</span>
-                    <div class="cpuz-value" id="cpuz-ram-usage">측정 중...</div>
+                    <span class="cpuz-label">Gaming Readiness</span>
+                    <div class="cpuz-value" id="cpuz-ram-usage">계산 중...</div>
                   </div>
                   <div class="cpuz-row full">
                     <span class="cpuz-label">Host OS</span>
@@ -173,129 +157,33 @@
               </fieldset>
             </div>
 
-            <!-- 4. Monitor 탭 (실시간 점유율 차트 + 프로세스 순위) -->
-            <div class="cpuz-panel" id="panel-monitor">
-              <div class="hardware-grid">
-                <!-- CPU 열 -->
-                <div class="hardware-column" id="col-CPU">
-                  <div class="part-header-box">
-                    <div class="part-header-title">Processor Telemetry</div>
-                    <div class="part-header-caption-row">
-                      <div class="part-header-caption" id="cpu-caption">CPU 확인 중...</div>
-                      <span class="status-pill usage-pill" id="cpu-usage-badge">0%</span>
-                    </div>
-                  </div>
-
-                  <div class="pie-chart-wrap">
-                    <div class="pie-chart" id="cpu-pie" role="img" aria-label="CPU 점유율 원 그래프">
-                      <div class="pie-chart-center">
-                        <span>CPU</span>
-                        <span id="cpu-pie-label">0%</span>
-                      </div>
-                    </div>
-                    <span class="pie-chart-caption">점유율 비중</span>
-                  </div>
-
-                  <ol class="ranking-list" id="cpu-list">
-                    <li>측정 중...</li>
-                  </ol>
+            <!-- 4. Ranking 탭 (2026-11 전체 CPU · GPU 벤치마크 순위표) -->
+            <div class="cpuz-panel" id="panel-ranking">
+              <div class="ranking-toolbar">
+                <div class="ranking-btn-group" aria-label="순위 부품 선택">
+                  <button type="button" class="ranking-filter-btn is-active" data-rank-part="gpu">GPU 순위</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-part="cpu">CPU 순위</button>
                 </div>
-
-                <!-- GPU 열 -->
-                <div class="hardware-column" id="col-GPU">
-                  <div class="part-header-box">
-                    <div class="part-header-title">Graphics Telemetry</div>
-                    <div class="part-header-caption-row">
-                      <div class="part-header-caption" id="gpu-caption">GPU 확인 중...</div>
-                      <span class="status-pill usage-pill" id="gpu-usage-badge">0%</span>
-                    </div>
-                  </div>
-
-                  <div class="pie-chart-wrap">
-                    <div class="pie-chart" id="gpu-pie" role="img" aria-label="GPU 점유율 원 그래프">
-                      <div class="pie-chart-center">
-                        <span>GPU</span>
-                        <span id="gpu-pie-label">0%</span>
-                      </div>
-                    </div>
-                    <span class="pie-chart-caption">점유율 비중</span>
-                  </div>
-
-                  <ol class="ranking-list" id="gpu-list">
-                    <li>측정 중...</li>
-                  </ol>
+                <div class="ranking-btn-group" id="ranking-brand-group" aria-label="브랜드 카테고리">
+                  <button type="button" class="ranking-filter-btn is-active" data-rank-brand="all">전체 브랜드</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-brand="NVIDIA">NVIDIA</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-brand="AMD">AMD</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-brand="Intel">Intel</button>
                 </div>
-
-                <!-- RAM 열 -->
-                <div class="hardware-column" id="col-RAM">
-                  <div class="part-header-box">
-                    <div class="part-header-title">Memory Telemetry</div>
-                    <div class="part-header-caption-row">
-                      <div class="part-header-caption" id="ram-caption">장착 확인 중...</div>
-                      <span class="status-pill usage-pill" id="ram-usage-badge">0%</span>
-                    </div>
-                    <div id="ram-sticks-list" class="ram-sticks-stack">
-                      <div class="ram-stick-chip">
-                        <span>RAM 1</span>
-                        <span>16 GB</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="pie-chart-wrap">
-                    <div class="pie-chart" id="ram-pie" role="img" aria-label="RAM 점유율 원 그래프">
-                      <div class="pie-chart-center">
-                        <span>RAM</span>
-                        <span id="ram-pie-label">0%</span>
-                      </div>
-                    </div>
-                    <span class="pie-chart-caption">점유율 비중</span>
-                  </div>
-
-                  <ol class="ranking-list" id="ram-list">
-                    <li>측정 중...</li>
-                  </ol>
+                <div class="ranking-btn-group" aria-label="티어 필터">
+                  <button type="button" class="ranking-filter-btn is-active" data-rank-tier="all">전체</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-tier="enthusiast">4K 플래그십</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-tier="high">QHD 하이엔드</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-tier="mainstream">주류</button>
+                  <button type="button" class="ranking-filter-btn" data-rank-tier="entry">입문</button>
                 </div>
               </div>
 
-              <form id="filter-form" class="compact-filter" onsubmit="event.preventDefault()">
-                <div>
-                  <label for="rank-limit-input" style="font-weight: 700; margin-right: 6px; font-size: 0.85rem;">표시 순위 (1~5)</label>
-                  <input
-                    type="number"
-                    id="rank-limit-input"
-                    name="limit"
-                    min="1"
-                    max="5"
-                    value="5"
-                    required>
+              <div class="ranking-board" id="ranking-board-list">
+                <div class="ranking-empty-state">
+                  <p class="ranking-empty-desc">순위표를 불러오는 중...</p>
                 </div>
-
-                <fieldset>
-                  <legend>표시 부품</legend>
-                  <label class="part-check-label"><input type="checkbox" name="part" value="CPU" checked><span>CPU</span></label>
-                  <label class="part-check-label"><input type="checkbox" name="part" value="GPU" checked><span>GPU</span></label>
-                  <label class="part-check-label"><input type="checkbox" name="part" value="RAM" checked><span>RAM</span></label>
-                </fieldset>
-
-                <button type="submit" class="box-btn small primary">적용</button>
-              </form>
-
-              <section id="spec-section" aria-label="호스트 시스템 요약">
-                <dl class="spec-dl">
-                  <dt>CPU</dt>
-                  <dd id="spec-cpu">측정 중...</dd>
-
-                  <dt>GPU</dt>
-                  <dd id="spec-gpu">측정 중...</dd>
-
-                  <dt>RAM</dt>
-                  <dd id="spec-ram">측정 중...</dd>
-
-                  <dt>OS</dt>
-                  <dd id="spec-os">측정 중...</dd>
-                </dl>
-              </section>
+              </div>
             </div>
 
             <!-- 5. Compare 탭 (2026-11 벤치마크 비교 + R3 스펙트럼 차트 + 게임 칩 + 테이블) -->
@@ -400,45 +288,31 @@
                 </table>
               </div>
             </div>
+
+            <!-- 4. Sources 탭 (데이터 출처 및 산정 기준) -->
+            <div class="cpuz-panel" id="panel-sources">
+              <section class="sources-card" id="benchmark-sources-section" aria-label="데이터 출처 및 산정 기준">
+                <div class="sources-header">
+                  <div>
+                    <h2 class="sources-title">데이터 출처 및 산정 기준</h2>
+                    <p class="sources-subtitle" id="benchmark-sources-note">
+                      공개 벤치마크 지표를 참고해 2026-11 기준 상대 지수로 정규화한 데이터입니다.
+                    </p>
+                  </div>
+                  <span class="sources-updated-badge" id="benchmark-sources-updated">2026-11 기준</span>
+                </div>
+                <div class="sources-grid" id="benchmark-sources-list">
+                  <div class="source-item-card">출처 정보를 불러오는 중...</div>
+                </div>
+              </section>
+            </div>
           </div>
         </section>
       </main>
 
       <footer class="page-footer">
-        <span>The bench · 2026-11 Benchmark &amp; Real-time Telemetry</span>
-        <a href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer">Supabase REST API 가이드</a>
+        <span>The Bench · 2026-11 Benchmark &amp; Real-time Telemetry</span>
       </footer>
-
-      <!-- Supabase 설정 모달 -->
-      <div class="modal-overlay" id="db-config-modal" role="dialog" aria-modal="true" aria-labelledby="db-config-title">
-        <div class="modal-card">
-          <h2 id="db-config-title">Supabase Cloud 설정</h2>
-          <p class="admin-hint">
-            URL과 Anon Key를 입력하면 클라우드 DB에 스펙을 동기화합니다. 비워두면 로컬 폴백으로 동작합니다.
-            <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Supabase 대시보드</a>
-          </p>
-
-          <form id="db-config-form">
-            <div class="form-row">
-              <label for="db-url-input">Project URL</label>
-              <input type="url" id="db-url-input" name="url" placeholder="https://xxxx.supabase.co">
-            </div>
-
-            <div class="form-row">
-              <label for="db-anon-input">Anon Key</label>
-              <input type="text" id="db-anon-input" name="anonKey" placeholder="eyJhbGciOi...">
-            </div>
-
-            <p class="form-feedback" id="db-config-feedback"></p>
-
-            <div class="modal-actions">
-              <button type="submit" class="box-btn primary" id="save-db-config-btn">저장</button>
-              <button type="button" class="box-btn" id="clear-db-config-btn">초기화</button>
-              <button type="button" class="box-btn" id="close-db-config-btn">닫기</button>
-            </div>
-          </form>
-        </div>
-      </div>
     </div>
 
     <!-- 클래식 브라우저 스크립트 (상대 경로 ../js/...) -->
@@ -455,12 +329,10 @@
         const userId = params.get("id") || "admin";
         const userName = params.get("name") || userId;
         document.getElementById("user-badge").textContent = "접속자: " + userName;
+        document.getElementById("go-grow-link").href =
+          "grow.html?id=" + encodeURIComponent(userId) + "&name=" + encodeURIComponent(userName);
         document.getElementById("go-setup-link").href =
           "spec-setup.html?id=" + encodeURIComponent(userId) + "&name=" + encodeURIComponent(userName);
-
-        const dbStatusBadge = document.getElementById("db-status-badge");
-        const themeToggleBtn = document.getElementById("theme-toggle-btn");
-        const dbConfigModal = document.getElementById("db-config-modal");
 
         let rankLimit = 5;
         let lastData = null;
@@ -477,66 +349,7 @@
         let cmpChartMode = "gpu";
         let latestRamSticks = [];
 
-        // 1. 라이트/다크 테마 토글 (.라이트테마)
-        function applyTheme(theme) {
-          const isLight = theme === "light";
-          document.body.classList.toggle("라이트테마", isLight);
-          themeToggleBtn.textContent = isLight ? "다크 모드" : "라이트 모드";
-        }
-        applyTheme(localStorage.getItem("hw_theme") || "dark");
-
-        themeToggleBtn.addEventListener("click", () => {
-          const next = document.body.classList.contains("라이트테마") ? "dark" : "light";
-          localStorage.setItem("hw_theme", next);
-          applyTheme(next);
-        });
-
-        // 2. Supabase 연결 상태 및 설정 모달
-        function refreshDbStatus() {
-          if (!window.AppDB) return;
-          const configured = window.AppDB.isConfigured();
-          dbStatusBadge.textContent = window.AppDB.getModeLabel();
-          dbStatusBadge.classList.toggle("cloud", configured);
-          dbStatusBadge.classList.toggle("fallback", !configured);
-        }
-
-        document.getElementById("open-db-config-btn").addEventListener("click", () => {
-          const cfg = window.AppDB ? window.AppDB.getConfig() : { url: "", anonKey: "" };
-          document.getElementById("db-url-input").value = cfg.url || "";
-          document.getElementById("db-anon-input").value = cfg.anonKey || "";
-          document.getElementById("db-config-feedback").textContent = "";
-          dbConfigModal.classList.add("active");
-          document.getElementById("db-url-input").focus();
-        });
-
-        document.getElementById("close-db-config-btn").addEventListener("click", () => {
-          dbConfigModal.classList.remove("active");
-        });
-
-        document.getElementById("clear-db-config-btn").addEventListener("click", () => {
-          if (window.AppDB) window.AppDB.saveConfig("", "");
-          document.getElementById("db-url-input").value = "";
-          document.getElementById("db-anon-input").value = "";
-          const fb = document.getElementById("db-config-feedback");
-          fb.className = "form-feedback success";
-          fb.textContent = "초기화 완료: 로컬 폴백 모드로 전환되었습니다.";
-          refreshDbStatus();
-        });
-
-        document.getElementById("db-config-form").addEventListener("submit", (event) => {
-          event.preventDefault();
-          const url = document.getElementById("db-url-input").value.trim();
-          const anonKey = document.getElementById("db-anon-input").value.trim();
-          if (window.AppDB) window.AppDB.saveConfig(url, anonKey);
-          refreshDbStatus();
-          const fb = document.getElementById("db-config-feedback");
-          fb.className = "form-feedback success";
-          fb.textContent = window.AppDB && window.AppDB.isConfigured()
-            ? "Supabase Cloud 설정이 저장되었습니다."
-            : "로컬 폴백 설정이 저장되었습니다.";
-        });
-
-        // 3. 인스펙터 스펙 상태 & CPU-Z / Compare 연동
+        // 1. 인스펙터 스펙 상태 & CPU-Z / Compare 연동
         function getFormSpec() {
           return currentSpec;
         }
@@ -594,7 +407,7 @@
           const list = (cmpChartMode === "gpu" ? benchmarksData.gpus : benchmarksData.cpus) || [];
           const userItem = cmpChartMode === "gpu" ? analysis.gpuMatch.item : analysis.cpuMatch.item;
 
-          // 전체 목록을 점수 내림차순 정렬 후 내 PC와 점수가 비슷한 주변 제품들(위 5개 + 내 PC + 아래 5개) 나열
+          // 전체 목록을 점수 내림차순 정렬 후 상위 15% 턱걸이(앞 2칸) + 내 PC 주변 모델 나열
           const sortedAll = [...list].sort((a, b) => (b.score || 0) - (a.score || 0));
           let userIdx = sortedAll.findIndex((x) => x.id === userItem.id);
           if (userIdx === -1) {
@@ -604,14 +417,50 @@
           }
 
           const windowSize = 11;
-          let start = Math.max(0, userIdx - 5);
-          let end = Math.min(sortedAll.length, start + windowSize);
-          if (end - start < windowSize) {
-            start = Math.max(0, end - windowSize);
-          }
-          const chartItems = sortedAll.slice(start, end);
+          const top15Idx = Math.max(0, Math.min(sortedAll.length - 1, Math.ceil(sortedAll.length * 0.15) - 1));
+          const anchorIndices = top15Idx > 0 ? [top15Idx - 1, top15Idx] : [0];
+          const hasAnchorGap = sortedAll.length > windowSize && userIdx > top15Idx + 2;
 
-          const maxScore = chartItems.length ? Math.max(20, Math.ceil((chartItems[0].score * 1.08) / 20) * 20) : 100;
+          let chartEntries = [];
+          if (!hasAnchorGap) {
+            let start = Math.max(0, userIdx - 5);
+            let end = Math.min(sortedAll.length, start + windowSize);
+            if (end - start < windowSize) {
+              start = Math.max(0, end - windowSize);
+            }
+            chartEntries = sortedAll.slice(start, end).map((item, offset) => ({
+              item,
+              rank: start + offset + 1,
+              isTop15Anchor: false,
+              isAnchorEnd: false
+            }));
+          } else {
+            const anchorEntries = anchorIndices.map((idx, aPos) => ({
+              item: sortedAll[idx],
+              rank: idx + 1,
+              isTop15Anchor: true,
+              isAnchorEnd: aPos === anchorIndices.length - 1
+            }));
+            const remainCount = windowSize - anchorEntries.length;
+            const minLocalStart = top15Idx + 1;
+            let start = Math.max(minLocalStart, userIdx - Math.floor(remainCount / 2));
+            let end = Math.min(sortedAll.length, start + remainCount);
+            if (end - start < remainCount) {
+              start = Math.max(minLocalStart, end - remainCount);
+            }
+            const localEntries = sortedAll.slice(start, end).map((item, offset) => ({
+              item,
+              rank: start + offset + 1,
+              isTop15Anchor: false,
+              isAnchorEnd: false
+            }));
+            chartEntries = anchorEntries.concat(localEntries);
+          }
+
+          const topScore = chartEntries.length
+            ? Math.max(...chartEntries.map((entry) => Number(entry.item.score) || 0))
+            : 0;
+          const maxScore = chartEntries.length ? Math.max(20, Math.ceil((topScore * 1.08) / 20) * 20) : 100;
 
           const yAxis = document.getElementById("cmp-y-axis");
           yAxis.innerHTML = "";
@@ -628,10 +477,10 @@
           xLabels.innerHTML = "";
 
           const userScore = Number(userItem.score) || 1;
-          chartItems.forEach((item) => {
+          chartEntries.forEach(({ item, rank, isTop15Anchor, isAnchorEnd }) => {
             const isUser = item.id === userItem.id;
             const col = document.createElement("div");
-            col.className = "spectrum-bar-col";
+            col.className = "spectrum-bar-col" + (isAnchorEnd ? " is-anchor-end" : "");
 
             const bar = document.createElement("div");
             bar.className = "spectrum-bar" + (isUser ? " user-highlight" : "");
@@ -645,20 +494,20 @@
               tierTag = "내 PC";
             } else if (item.score > userScore * 1.15) {
               barColor = "#38bdf8";
-              tierTag = "상위";
+              tierTag = isTop15Anchor ? "상위 15% 기준" : "상위";
             } else if (item.score >= userScore * 0.85) {
               barColor = "#34d399";
               tierTag = "동급";
             }
 
             bar.style.backgroundColor = barColor;
-            bar.title = "[" + tierTag + "] " + item.name + " : " + Number(item.score).toLocaleString();
+            bar.title = "[" + tierTag + " · #" + rank + "] " + item.name + " : " + Number(item.score).toLocaleString();
 
             col.appendChild(bar);
             plot.appendChild(col);
 
             const xl = document.createElement("span");
-            xl.className = "chart-x-label";
+            xl.className = "chart-x-label" + (isUser ? " is-user" : "") + (isAnchorEnd ? " is-anchor-end" : "");
             const rawName = (item.aliases && item.aliases[0]) ? item.aliases[0] : (item.name || "");
             const cleanShort = rawName
               .replace(/^AMD\s+Ryzen\s+\d+\s+/i, "")
@@ -671,9 +520,17 @@
               .replace(/^Radeon\s+/i, "")
               .replace(/\s+Laptop\s+GPU$/i, " LT")
               .trim();
-            xl.textContent = (isUser ? "★ " : "") + cleanShort;
-            xl.title = item.name;
-            if (isUser) xl.style.color = "var(--주색)";
+            if (isTop15Anchor) {
+              const tag = document.createElement("span");
+              tag.className = "chart-anchor-tag";
+              tag.textContent = "TOP 15%";
+              xl.appendChild(tag);
+              xl.appendChild(document.createElement("br"));
+              xl.appendChild(document.createTextNode(cleanShort));
+            } else {
+              xl.textContent = (isUser ? "★ " : "") + cleanShort;
+            }
+            xl.title = item.name + " (#" + rank + ")";
             xLabels.appendChild(xl);
           });
         }
@@ -700,6 +557,35 @@
           document.getElementById("cpuz-gpu-vram").textContent = (spec.gpuVramGb || gpuItem.vramGb || "-") + " GB";
           document.getElementById("cpuz-gpu-clock").textContent = (gpuItem.boostGhz || "-") + " GHz";
 
+          // 정적 벤치마크 순위 및 백분위 계산
+          const allCpusSorted = (benchmarksData.cpus || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+          const allGpusSorted = (benchmarksData.gpus || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+          const cpuRankIdx = allCpusSorted.findIndex((c) => c.id === cpuItem.id);
+          const gpuRankIdx = allGpusSorted.findIndex((g) => g.id === gpuItem.id);
+          const maxCpuScore = allCpusSorted[0] ? Number(allCpusSorted[0].score || 1) : 1;
+          const maxGpuScore = allGpusSorted[0] ? Number(allGpusSorted[0].score || 1) : 1;
+          const cpuPctOfMax = Math.round(((cpuItem.score || 0) / maxCpuScore) * 100);
+          const gpuPctOfMax = Math.round(((gpuItem.score || 0) / maxGpuScore) * 100);
+          const cpuTopPct = cpuRankIdx >= 0 && allCpusSorted.length ? Math.max(1, Math.round(((cpuRankIdx + 1) / allCpusSorted.length) * 100)) : "-";
+          const gpuTopPct = gpuRankIdx >= 0 && allGpusSorted.length ? Math.max(1, Math.round(((gpuRankIdx + 1) / allGpusSorted.length) * 100)) : "-";
+
+          const cpuStandEl = document.getElementById("cpuz-cpu-usage");
+          if (cpuStandEl) {
+            cpuStandEl.textContent = (cpuRankIdx >= 0 ? (cpuRankIdx + 1) + "위 / " + allCpusSorted.length + "종 (상위 " + cpuTopPct + "%)" : "-") + " · 플래그십 대비 " + cpuPctOfMax + "%";
+          }
+          const gpuStandEl = document.getElementById("cpuz-gpu-usage");
+          if (gpuStandEl) {
+            gpuStandEl.textContent = (gpuRankIdx >= 0 ? (gpuRankIdx + 1) + "위 / " + allGpusSorted.length + "종 (상위 " + gpuTopPct + "%)" : "-") + " · 플래그십 대비 " + gpuPctOfMax + "%";
+          }
+          const ramReadyEl = document.getElementById("cpuz-ram-usage");
+          if (ramReadyEl) {
+            const ramGbNum = Number(spec.ramGb) || 16;
+            ramReadyEl.textContent = ramGbNum >= 32 ? ramGbNum + "GB · 4K/하이엔드 권장 충족" : ramGbNum >= 16 ? ramGbNum + "GB · FHD/QHD 게이밍 권장 충족" : ramGbNum + "GB · 16GB 이상 업그레이드 권장";
+          }
+
+          lastMatchedIds = { cpuId: cpuItem.id, gpuId: gpuItem.id };
+          renderRankingPanel();
+
           renderMemorySlotsUI(spec.ramGb);
 
           // Compare 탭 요약 & 점수표 & 차트 & 비교표
@@ -708,9 +594,12 @@
             updatedPill.textContent = (benchmarksData.updatedAt || "2026-11") + " 기준";
           }
           document.getElementById("bento-total-score").textContent = Number(analysis.totalScore || 0).toLocaleString();
-          document.getElementById("bento-tier-label").textContent = analysis.tier ? analysis.tier.label : "게이밍 PC";
+          const tierLabelEl = document.getElementById("bento-tier-label");
+          tierLabelEl.textContent = analysis.tier ? analysis.tier.label : "게이밍 PC";
+          tierLabelEl.title = analysis.tier && analysis.tier.reason ? analysis.tier.reason : "";
+          const tierRankPrefix = analysis.tier && analysis.tier.rank ? "Tier " + analysis.tier.rank + "/10 · " : "";
           document.getElementById("bento-target-res").textContent =
-            "권장 해상도: " + (analysis.tier && analysis.tier.targetRes ? analysis.tier.targetRes : "1080p");
+            tierRankPrefix + "권장 해상도: " + (analysis.tier && analysis.tier.targetRes ? analysis.tier.targetRes : "1080p");
           document.getElementById("bento-spec-summary").textContent =
             (spec.cpuName || cpuItem.name) + " · " + (spec.gpuName || gpuItem.name) + " · " + spec.ramGb + "GB";
 
@@ -817,172 +706,264 @@
           renderBenchmarkAnalysis();
         });
 
-        // 4. 실시간 하드웨어 점유율 모니터 (/api/system)
-        function renderPieAndList(partKey, items, limit, totalLabelText) {
-          const ol = document.getElementById(partKey + "-list");
-          const pie = document.getElementById(partKey + "-pie");
-          const pieLabel = document.getElementById(partKey + "-pie-label");
+        // 4. 정적 벤치마크 전체 순위표 (Ranking 탭)
+        let rankingPart = "gpu";
+        let rankingBrand = "all";
+        let rankingTier = "all";
+        let lastMatchedIds = { cpuId: null, gpuId: null };
 
-          ol.innerHTML = "";
-          const sliced = (items || []).slice(0, limit);
-
-          const rawValues = sliced.map((it, idx) => {
-            const v = Number(it.percent);
-            return !isNaN(v) && v > 0 ? v : Math.max(2, 15 - idx * 3);
+        function renderBrandFilters() {
+          const group = document.getElementById("ranking-brand-group");
+          if (!group) return;
+          const options = rankingPart === "cpu"
+            ? [
+                { key: "all", label: "전체 브랜드" },
+                { key: "AMD", label: "AMD (라이젠)" },
+                { key: "Intel", label: "Intel (인텔)" }
+              ]
+            : [
+                { key: "all", label: "전체 브랜드" },
+                { key: "NVIDIA", label: "NVIDIA" },
+                { key: "AMD", label: "AMD" },
+                { key: "Intel", label: "Intel" }
+              ];
+          group.innerHTML = "";
+          options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ranking-filter-btn" + (rankingBrand === opt.key ? " is-active" : "");
+            btn.setAttribute("data-rank-brand", opt.key);
+            btn.textContent = opt.label;
+            btn.addEventListener("click", () => {
+              rankingBrand = opt.key;
+              renderBrandFilters();
+              renderRankingPanel();
+            });
+            group.appendChild(btn);
           });
-          const sumValues = rawValues.reduce((a, b) => a + b, 0) || 1;
-          const scale = sumValues > 88 ? 88 / sumValues : 82 / sumValues;
+        }
 
-          let currentAngle = 0;
-          const stops = [];
+        function focusMyRankInBoard() {
+          const board = document.getElementById("ranking-board-list");
+          if (!board || board.clientHeight === 0) return;
+          const mineRow = board.querySelector(".ranking-item-row.is-mine");
+          if (mineRow) {
+            board.scrollTop = Math.max(0, mineRow.offsetTop - 8);
+          } else {
+            board.scrollTop = 0;
+          }
+        }
 
-          sliced.forEach((item, idx) => {
-            const color = SLICE_COLORS[idx % SLICE_COLORS.length];
-            const share = Math.max(4, Math.round(rawValues[idx] * scale));
-            const nextAngle = Math.min(100, currentAngle + share);
-            stops.push(color + " " + currentAngle + "% " + nextAngle + "%");
-            currentAngle = nextAngle;
+        function renderRankingPanel() {
+          const board = document.getElementById("ranking-board-list");
+          if (!board || !benchmarksData) return;
 
-            const li = document.createElement("li");
+          const sourceList = rankingPart === "cpu" ? (benchmarksData.cpus || []) : (benchmarksData.gpus || []);
+          const sortedAll = sourceList.slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+          const maxScore = sortedAll[0] ? Number(sortedAll[0].score || 1) : 1;
+          const myId = rankingPart === "cpu" ? lastMatchedIds.cpuId : lastMatchedIds.gpuId;
+
+          const filtered = sortedAll
+            .map((item, idx) => ({ item, globalRank: idx + 1 }))
+            .filter((entry) => {
+              const tierOk = rankingTier === "all" || entry.item.tier === rankingTier;
+              const brandOk = rankingBrand === "all" || String(entry.item.brand || "").toLowerCase() === rankingBrand.toLowerCase();
+              return tierOk && brandOk;
+            });
+
+          board.innerHTML = "";
+          if (filtered.length === 0) {
+            const tierLabels = {
+              enthusiast: "4K 플래그십",
+              high: "QHD 하이엔드",
+              mainstream: "주류",
+              entry: "입문"
+            };
+            const condParts = [];
+            if (rankingBrand !== "all") condParts.push(rankingBrand);
+            if (rankingTier !== "all") condParts.push(tierLabels[rankingTier] || rankingTier);
+            const condText = condParts.length > 0 ? condParts.join(" · ") : "선택된 조건";
+            const partLabel = rankingPart === "cpu" ? "CPU" : "GPU";
+
+            const emptyWrap = document.createElement("div");
+            emptyWrap.className = "ranking-empty-state";
+            emptyWrap.innerHTML =
+              '<div class="ranking-empty-icon" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="11" cy="11" r="7"></circle>' +
+              '<line x1="20" y1="20" x2="16.2" y2="16.2"></line>' +
+              '<line x1="8.5" y1="11" x2="13.5" y2="11"></line>' +
+              "</svg>" +
+              "</div>" +
+              '<h3 class="ranking-empty-title">조건에 맞는 모델이 없습니다</h3>' +
+              '<p class="ranking-empty-desc">선택하신 [' + condText + "] 조건에 해당하는 " + partLabel + " 모델이 없습니다.</p>";
+
+            const resetBtn = document.createElement("button");
+            resetBtn.type = "button";
+            resetBtn.className = "box-btn primary small";
+            resetBtn.textContent = "전체 목록 보기";
+            resetBtn.addEventListener("click", () => {
+              rankingBrand = "all";
+              rankingTier = "all";
+              document.querySelectorAll("[data-rank-tier]").forEach((b) => {
+                b.classList.toggle("is-active", b.getAttribute("data-rank-tier") === "all");
+              });
+              renderBrandFilters();
+              renderRankingPanel();
+            });
+            emptyWrap.appendChild(resetBtn);
+            board.appendChild(emptyWrap);
+            board.scrollTop = 0;
+            return;
+          }
+
+          filtered.forEach(({ item, globalRank }) => {
+            const isMine = myId && item.id === myId;
+            const pct = Math.max(4, Math.round(((item.score || 0) / maxScore) * 100));
             const row = document.createElement("div");
-            row.className = "proc-row";
+            row.className = "ranking-item-row" + (isMine ? " is-mine" : "");
 
-            const nameWrap = document.createElement("div");
-            nameWrap.className = "proc-name-wrap";
+            const rankEl = document.createElement("div");
+            rankEl.className = "ranking-rank-num";
+            rankEl.textContent = "#" + globalRank;
 
-            const dot = document.createElement("span");
-            dot.className = "color-dot";
-            dot.style.backgroundColor = color;
-
-            const nameSpan = document.createElement("span");
-            nameSpan.className = "proc-name";
-            nameSpan.title = item.name;
-            nameSpan.textContent = item.name;
-
-            nameWrap.appendChild(dot);
-            nameWrap.appendChild(nameSpan);
-
-            const usageSpan = document.createElement("span");
-            usageSpan.className = "proc-usage";
-            usageSpan.textContent = item.usage;
-
-            row.appendChild(nameWrap);
-            row.appendChild(usageSpan);
-            li.appendChild(row);
-            ol.appendChild(li);
-          });
-
-          if (currentAngle < 100) {
-            stops.push("rgba(255, 255, 255, 0.08) " + currentAngle + "% 100%");
-          }
-
-          if (pie) {
-            pie.style.background = "conic-gradient(" + stops.join(", ") + ")";
-          }
-          if (pieLabel && totalLabelText) {
-            pieLabel.textContent = totalLabelText;
-          }
-        }
-
-        function renderRamSticks(sticks) {
-          const container = document.getElementById("ram-sticks-list");
-          if (!sticks || sticks.length === 0) return;
-          latestRamSticks = sticks;
-          container.innerHTML = "";
-          sticks.forEach((stick, idx) => {
-            const chip = document.createElement("div");
-            chip.className = "ram-stick-chip";
-
-            const left = document.createElement("span");
-            left.textContent = stick.label || ("RAM " + (idx + 1));
-
-            const right = document.createElement("span");
-            right.textContent = stick.capacity + (stick.speed ? " · " + stick.speed : "");
-
-            chip.appendChild(left);
-            chip.appendChild(right);
-            container.appendChild(chip);
-          });
-          renderMemorySlotsUI(getFormSpec().ramGb);
-        }
-
-        function updateAllCharts(data) {
-          const ramPctMatch = (data.specs.ramTotalUsage || "").match(/\((\d+)%\)/);
-          const ramPctText = ramPctMatch ? ramPctMatch[1] + "%" : "";
-
-          renderPieAndList("cpu", data.top.cpu, rankLimit, data.specs.cpuTotalUsage);
-          renderPieAndList("gpu", data.top.gpu, rankLimit, data.specs.gpuTotalUsage);
-          renderPieAndList("ram", data.top.ram, rankLimit, ramPctText);
-        }
-
-        async function fetchSystemData() {
-          const statusEl = document.getElementById("status-text");
-          statusEl.textContent = "측정 중...";
-          try {
-            const res = await fetch("/api/system");
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            const data = await res.json();
-            lastData = data;
-
-            document.getElementById("spec-cpu").textContent = data.specs.cpu;
-            document.getElementById("spec-gpu").textContent = data.specs.gpu;
-            document.getElementById("spec-ram").textContent = data.specs.ram;
-            document.getElementById("spec-os").textContent = data.specs.os;
-
-            document.getElementById("cpuz-cpu-usage").textContent = data.specs.cpuTotalUsage;
-            document.getElementById("cpuz-gpu-usage").textContent = data.specs.gpuTotalUsage;
-            document.getElementById("cpuz-ram-usage").textContent = data.specs.ramTotalUsage;
-
-            document.getElementById("cpu-caption").textContent = data.specs.cpuShort || data.specs.cpu;
-            document.getElementById("cpu-usage-badge").textContent = "전체 " + data.specs.cpuTotalUsage;
-            document.getElementById("gpu-caption").textContent = data.specs.gpuShort || data.specs.gpu;
-            document.getElementById("gpu-usage-badge").textContent = "사용 " + data.specs.gpuTotalUsage;
-            document.getElementById("ram-caption").textContent =
-              "장착 " + (data.specs.ramSticks ? data.specs.ramSticks.length : 1) + "개";
-            document.getElementById("ram-usage-badge").textContent = data.specs.ramTotalUsage;
-
-            renderRamSticks(data.specs.ramSticks);
-            updateAllCharts(data);
-            statusEl.textContent = "최근 갱신: " + data.timestamp;
-
-            if (!currentSpec.cpuName && !currentSpec.gpuName && benchmarksData) {
-              const ramNumMatch = (data.specs.ram || "").match(/(\d+(?:\.\d+)?)\s*GB/i);
-              const vramMatch = (data.specs.gpu || "").match(/VRAM\s*\d+\s*MB\s*\/\s*(\d+)\s*MB/i);
-              const threadsMatch = (data.specs.cpu || "").match(/\((\d+)\s*스레드/i);
-              applySpec({
-                cpuName: data.specs.cpuShort || data.specs.cpu,
-                cpuThreads: threadsMatch ? Number(threadsMatch[1]) : navigator.hardwareConcurrency || 16,
-                gpuName: data.specs.gpuShort || data.specs.gpu,
-                gpuVramGb: vramMatch ? Math.round((Number(vramMatch[1]) / 1024) * 10) / 10 : 8,
-                ramGb: ramNumMatch ? Math.round(Number(ramNumMatch[1])) : 16,
-                osName: data.specs.os
-              }, "system-api");
+            const nameEl = document.createElement("div");
+            nameEl.className = "ranking-model-name";
+            const nameText = document.createElement("span");
+            nameText.textContent = item.name;
+            nameEl.appendChild(nameText);
+            if (isMine) {
+              const badge = document.createElement("span");
+              badge.className = "ranking-mine-badge";
+              badge.textContent = "★ 현재 선택";
+              nameEl.appendChild(badge);
             }
-          } catch (err) {
-            statusEl.textContent = "대기 중";
-          }
+
+            const barTrack = document.createElement("div");
+            barTrack.className = "ranking-bar-track";
+            const barFill = document.createElement("div");
+            barFill.className = "ranking-bar-fill";
+            barFill.style.width = pct + "%";
+            barTrack.appendChild(barFill);
+
+            const scoreEl = document.createElement("div");
+            scoreEl.className = "ranking-score-val";
+            scoreEl.textContent = (item.score || 0) + "점 (" + pct + "%)";
+
+            row.appendChild(rankEl);
+            row.appendChild(nameEl);
+            row.appendChild(barTrack);
+            row.appendChild(scoreEl);
+            board.appendChild(row);
+          });
+
+          requestAnimationFrame(focusMyRankInBoard);
         }
 
-        document.getElementById("refresh-btn").addEventListener("click", fetchSystemData);
-
-        document.getElementById("filter-form").addEventListener("submit", () => {
-          const val = parseInt(document.getElementById("rank-limit-input").value, 10);
-          if (!isNaN(val) && val >= 1 && val <= 5) {
-            rankLimit = val;
-          }
-          const checkboxes = document.querySelectorAll('input[name="part"]');
-          checkboxes.forEach((cb) => {
-            const col = document.getElementById("col-" + cb.value);
-            if (col) col.style.display = cb.checked ? "flex" : "none";
+        document.querySelectorAll("[data-rank-part]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            rankingPart = btn.getAttribute("data-rank-part") || "gpu";
+            rankingBrand = "all";
+            document.querySelectorAll("[data-rank-part]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderBrandFilters();
+            renderRankingPanel();
           });
-          if (lastData) {
-            updateAllCharts(lastData);
-          }
         });
 
-        // 5. 초기화 부트스트랩 (spec-setup.html에서 전달된 스펙 또는 저장된 DB 스펙 로드)
+        renderBrandFilters();
+
+        document.querySelectorAll("[data-rank-tier]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            rankingTier = btn.getAttribute("data-rank-tier") || "all";
+            document.querySelectorAll("[data-rank-tier]").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderRankingPanel();
+          });
+        });
+
+        const tabRankingEl = document.getElementById("tab-ranking");
+        if (tabRankingEl) {
+          tabRankingEl.addEventListener("change", () => {
+            if (tabRankingEl.checked) {
+              requestAnimationFrame(focusMyRankInBoard);
+            }
+          });
+        }
+
+        function updateRankingTabCounts() {
+          if (!benchmarksData) return;
+          const gpuCount = Array.isArray(benchmarksData.gpus) ? benchmarksData.gpus.length : 0;
+          const cpuCount = Array.isArray(benchmarksData.cpus) ? benchmarksData.cpus.length : 0;
+          const gpuBtn = document.querySelector('[data-rank-part="gpu"]');
+          const cpuBtn = document.querySelector('[data-rank-part="cpu"]');
+          if (gpuBtn) gpuBtn.textContent = "GPU 순위 (" + gpuCount + "종)";
+          if (cpuBtn) cpuBtn.textContent = "CPU 순위 (" + cpuCount + "종)";
+        }
+
+        function renderBenchmarkSources() {
+          const listEl = document.getElementById("benchmark-sources-list");
+          const updatedEl = document.getElementById("benchmark-sources-updated");
+          const noteEl = document.getElementById("benchmark-sources-note");
+          const updatedAt = (benchmarksData && benchmarksData.updatedAt) ? benchmarksData.updatedAt : "2026-11";
+
+          if (updatedEl) {
+            updatedEl.textContent = updatedAt + " 기준";
+          }
+          if (noteEl) {
+            noteEl.textContent =
+              "공개 벤치마크 지표를 참고해 " + updatedAt + " 기준 상대 지수로 정규화한 데이터입니다.";
+          }
+          if (!listEl) return;
+
+          const sources = benchmarksData && Array.isArray(benchmarksData.sources)
+            ? benchmarksData.sources
+            : [];
+
+          listEl.innerHTML = "";
+          if (sources.length === 0) {
+            const emptyCard = document.createElement("div");
+            emptyCard.className = "source-item-card";
+            emptyCard.textContent = "등록된 출처 정보가 없습니다.";
+            listEl.appendChild(emptyCard);
+            return;
+          }
+
+          sources.forEach((src) => {
+            const norm = typeof src === "string" ? { name: src, description: "", url: "" } : (src || {});
+            const card = document.createElement("article");
+            card.className = "source-item-card";
+
+            const title = document.createElement("div");
+            title.className = "source-item-name";
+            title.textContent = (norm.name || norm.title) ? (norm.name || norm.title) : "참고 출처";
+            card.appendChild(title);
+
+            const descText = (norm.description || norm.desc) ? (norm.description || norm.desc) : "";
+            if (descText) {
+              const desc = document.createElement("p");
+              desc.className = "source-item-desc";
+              desc.textContent = descText;
+              card.appendChild(desc);
+            }
+
+            const rawUrl = (norm.url || norm.link) ? String(norm.url || norm.link) : "";
+            if (/^https?:\/\//i.test(rawUrl)) {
+              const link = document.createElement("a");
+              link.className = "source-item-link";
+              link.href = rawUrl;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = "참고 자료 보기 ↗";
+              card.appendChild(link);
+            }
+
+            listEl.appendChild(card);
+          });
+        }
+
+        // 4. 초기화 부트스트랩 (spec-setup.html에서 전달된 스펙 또는 저장된 DB 스펙 로드)
         async function initDashboard() {
-          refreshDbStatus();
           try {
             const res = await fetch("../data/benchmarks.json");
             if (res.ok) {
@@ -992,29 +973,70 @@
             console.error("benchmarks.json load failed:", err);
           }
 
-          let activeSpec = null;
+          updateRankingTabCounts();
+          renderBenchmarkSources();
+
+          let myPcSpec = null;
           try {
             const rawSession = sessionStorage.getItem("hw_active_spec_" + userId);
-            if (rawSession) activeSpec = JSON.parse(rawSession);
+            if (rawSession) myPcSpec = JSON.parse(rawSession);
           } catch (e) {}
 
-          if (!activeSpec && window.AppDB) {
+          if (!myPcSpec && window.AppDB) {
             const saved = await window.AppDB.loadUserSpec(userId);
             if (saved && saved.ok && saved.spec) {
-              activeSpec = saved.spec;
+              myPcSpec = saved.spec;
             }
           }
 
-          if (!activeSpec && window.SpecDetector) {
-            activeSpec = window.SpecDetector.detectBrowserSpecs();
+          if (!myPcSpec && window.SpecDetector) {
+            myPcSpec = window.SpecDetector.detectBrowserSpecs();
           }
 
-          if (activeSpec && benchmarksData) {
-            applySpec(activeSpec, activeSpec.sourceType || "browser");
+          let growSimSpec = null;
+          try {
+            const rawGrow = sessionStorage.getItem("hw_grow_sim_spec_" + userId);
+            if (rawGrow) growSimSpec = JSON.parse(rawGrow);
+          } catch (e) {}
+
+          const simModeParam = new URLSearchParams(window.location.search).get("sim");
+          let viewMode = growSimSpec && simModeParam === "grow" ? "grow" : "pc";
+          const toggleGrowBtn = document.getElementById("toggle-grow-spec-btn");
+
+          function applyCurrentViewMode() {
+            if (viewMode === "grow" && growSimSpec && benchmarksData) {
+              applySpec(growSimSpec, "grow-build (" + (growSimSpec.endingTitle || "최종 빌드") + ")");
+              if (toggleGrowBtn) {
+                toggleGrowBtn.textContent = "내 PC 스펙 보기";
+                toggleGrowBtn.classList.remove("is-hidden");
+              }
+            } else {
+              if (myPcSpec && benchmarksData) {
+                applySpec(myPcSpec, myPcSpec.sourceType || "browser");
+              }
+              if (toggleGrowBtn) {
+                if (growSimSpec) {
+                  toggleGrowBtn.textContent = "GROW 최종 빌드 보기";
+                  toggleGrowBtn.classList.remove("is-hidden");
+                } else {
+                  toggleGrowBtn.classList.add("is-hidden");
+                }
+              }
+            }
           }
 
-          fetchSystemData();
-          setInterval(fetchSystemData, 5000);
+          if (toggleGrowBtn) {
+            toggleGrowBtn.addEventListener("click", () => {
+              viewMode = viewMode === "grow" ? "pc" : "grow";
+              applyCurrentViewMode();
+            });
+          }
+
+          applyCurrentViewMode();
+          if (viewMode === "grow") {
+            const compareTab = document.getElementById("tab-compare");
+            if (compareTab) compareTab.checked = true;
+          }
         }
 
         initDashboard();
