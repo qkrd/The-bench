@@ -199,10 +199,25 @@
                   <div class="summary-stat-val" id="bento-tier-label">분석 중</div>
                   <div class="summary-stat-sub" id="bento-spec-summary">CPU · GPU · RAM</div>
                 </div>
-                <div class="summary-stat-box">
-                  <div class="summary-stat-label">VS MAINSTREAM</div>
+                <div
+                  id="vs-mainstream-card"
+                  class="summary-stat-box is-clickable"
+                  role="button"
+                  tabindex="0"
+                  aria-haspopup="dialog"
+                  title="클릭하여 VS MAINSTREAM 배율 설명과 예시 보기">
+                  <div class="summary-stat-label summary-stat-label-row">
+                    <span>VS MAINSTREAM</span>
+                    <span class="postit-cue" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 3h16a1 1 0 0 1 1 1v11l-6 6H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fef08a" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M15 21v-5a1 1 0 0 1 1-1h5" fill="#fde047" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  </div>
                   <div class="summary-stat-val" id="bento-cpu-ratio">1.00x</div>
-                  <div class="summary-stat-sub" id="bento-gpu-ratio">GPU 배율 계산 중...</div>
+                  <div class="summary-stat-sub" id="bento-gpu-ratio">GPU 주류 대비 계산 중...</div>
                 </div>
                 <div class="summary-stat-box">
                   <div class="summary-stat-label">BOTTLENECK</div>
@@ -313,6 +328,51 @@
       <footer class="page-footer">
         <span>The Bench · 2026-11 Benchmark &amp; Real-time Telemetry</span>
       </footer>
+
+      <!-- VS MAINSTREAM 배율 설명 모달 -->
+      <div class="modal-overlay" id="mainstream-info-modal" role="dialog" aria-modal="true" aria-labelledby="mainstream-modal-title">
+        <div class="modal-card mainstream-modal-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+            <h2 id="mainstream-modal-title" style="margin: 0; text-align: left; font-size: 1.18rem;">VS MAINSTREAM이란?</h2>
+            <button type="button" class="auth-close-x" id="close-mainstream-modal-x" aria-label="설명 창 닫기">×</button>
+          </div>
+          <p class="section-subtitle" style="margin-bottom: 12px; line-height: 1.55;">
+            2026년 <strong>주류 게이밍 기준(1.00x = CPU 23점 · GPU 17점)</strong> 대비 내 PC 부품 성능이 몇 배인지 보여줍니다.
+            카드 큰 숫자는 <strong>CPU 배율</strong>, 아래 문구는 <strong>GPU 배율</strong>입니다.
+          </p>
+
+          <div id="mainstream-my-summary" class="mainstream-my-summary">
+            현재 내 PC 배율 계산 중...
+          </div>
+
+          <div class="mainstream-guide-list">
+            <div class="mainstream-guide-row">
+              <span class="mainstream-ratio-badge is-low">0.50x 미만</span>
+              <span><strong>사무·저사양 수준</strong> (예: 0.35x) — 웹서핑·문서·가벼운 캐주얼 게임에 적합하며, 최신 AAA 게임은 사양이 부족합니다.</span>
+            </div>
+            <div class="mainstream-guide-row">
+              <span class="mainstream-ratio-badge">0.70x ~ 0.90x</span>
+              <span><strong>입문~실속 게이밍</strong> (예: 0.85x) — 주류 기준에 살짝 못 미치지만 FHD 해상도에서 옵션을 타협하면 웬만한 게임을 즐길 수 있습니다.</span>
+            </div>
+            <div class="mainstream-guide-row">
+              <span class="mainstream-ratio-badge is-mid">1.00x ~ 1.15x</span>
+              <span><strong>딱 정석 주류 게이밍!</strong> (예: <strong>1.05x</strong>) — 기준 스펙과 거의 동급~약간 우위로, FHD 고주사율 및 QHD 입문 게임 플레이가 쾌적합니다.</span>
+            </div>
+            <div class="mainstream-guide-row">
+              <span class="mainstream-ratio-badge is-high">1.40x ~ 1.80x</span>
+              <span><strong>QHD 하이엔드급</strong> (예: <strong>1.50x</strong>) — 주류 PC보다 약 1.5배 빠른 체급으로 QHD 고옵션·고프레임 방어에 여유가 넘칩니다.</span>
+            </div>
+            <div class="mainstream-guide-row">
+              <span class="mainstream-ratio-badge is-top">2.00x 이상</span>
+              <span><strong>최상위 플래그십</strong> (예: <strong>2.00x+</strong>) — 주류 대비 2배 이상 압도적 성능으로 4K 게이밍이나 영상·AI 작업까지 거뜬합니다.</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="box-btn primary small" id="close-mainstream-modal-btn">확인</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 클래식 브라우저 스크립트 (상대 경로 ../js/...) -->
@@ -607,6 +667,14 @@
           document.getElementById("bento-cpu-ratio").textContent = analysis.vsMainstream.cpuRatioText;
           document.getElementById("bento-gpu-ratio").textContent =
             "GPU 주류 대비 " + analysis.vsMainstream.gpuRatioText;
+          const myMainstreamSummaryEl = document.getElementById("mainstream-my-summary");
+          if (myMainstreamSummaryEl) {
+            myMainstreamSummaryEl.textContent =
+              "현재 내 PC → CPU 주류 대비 " +
+              analysis.vsMainstream.cpuRatioText +
+              " · GPU 주류 대비 " +
+              analysis.vsMainstream.gpuRatioText;
+          }
 
           document.getElementById("bento-bottleneck-status").textContent = analysis.bottleneck.status;
           document.getElementById("bento-bottleneck-msg").textContent = analysis.bottleneck.message;
@@ -997,7 +1065,12 @@
           let growSimSpec = null;
           try {
             const rawGrow = sessionStorage.getItem("hw_grow_sim_spec_" + userId);
-            if (rawGrow) growSimSpec = JSON.parse(rawGrow);
+            if (rawGrow) {
+              const parsedGrow = JSON.parse(rawGrow);
+              if (parsedGrow && parsedGrow.sourceType === "grow-build" && parsedGrow.endingId) {
+                growSimSpec = parsedGrow;
+              }
+            }
           } catch (e) {}
 
           const simModeParam = new URLSearchParams(window.location.search).get("sim");
@@ -1039,6 +1112,40 @@
             if (compareTab) compareTab.checked = true;
           }
         }
+
+        const vsMainstreamCard = document.getElementById("vs-mainstream-card");
+        const mainstreamInfoModal = document.getElementById("mainstream-info-modal");
+        const closeMainstreamX = document.getElementById("close-mainstream-modal-x");
+        const closeMainstreamBtn = document.getElementById("close-mainstream-modal-btn");
+
+        function openMainstreamModal() {
+          if (mainstreamInfoModal) mainstreamInfoModal.classList.add("active");
+        }
+        function closeMainstreamModal() {
+          if (mainstreamInfoModal) mainstreamInfoModal.classList.remove("active");
+        }
+
+        if (vsMainstreamCard) {
+          vsMainstreamCard.addEventListener("click", openMainstreamModal);
+          vsMainstreamCard.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openMainstreamModal();
+            }
+          });
+        }
+        if (closeMainstreamX) closeMainstreamX.addEventListener("click", closeMainstreamModal);
+        if (closeMainstreamBtn) closeMainstreamBtn.addEventListener("click", closeMainstreamModal);
+        if (mainstreamInfoModal) {
+          mainstreamInfoModal.addEventListener("click", (event) => {
+            if (event.target === mainstreamInfoModal) closeMainstreamModal();
+          });
+        }
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && mainstreamInfoModal && mainstreamInfoModal.classList.contains("active")) {
+            closeMainstreamModal();
+          }
+        });
 
         initDashboard();
       })();

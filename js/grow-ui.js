@@ -214,6 +214,15 @@
       if (modalDashLinkEl) modalDashLinkEl.href = baseDashHref;
     }
 
+    function clearGrowSimSpec() {
+      try {
+        global.sessionStorage.removeItem("hw_grow_sim_spec_" + userInfo.id);
+      } catch (_err) {
+        // Ignore storage errors
+      }
+      resetDashLinks();
+    }
+
     function saveGrowSimSpec(rec, endingId) {
       if (!rec) return;
       var endingObj = endingId ? Engine.getEndingById(endingId) : null;
@@ -608,7 +617,7 @@
 
     function resetGame() {
       closeEndingModal();
-      resetDashLinks();
+      clearGrowSimSpec();
       gameState = Engine.createInitialState();
       renderAll();
     }
@@ -664,7 +673,7 @@
         var categoryId = cell.getAttribute("data-category-id");
         var cost = Number(cell.getAttribute("data-cost"));
         if (!categoryId || !cost) return;
-        resetDashLinks();
+        clearGrowSimSpec();
         gameState = Engine.selectOption(gameState, categoryId, cost);
         renderAll();
       });
@@ -686,7 +695,7 @@
     if (randomBtn) {
       randomBtn.addEventListener("click", function () {
         closeEndingModal();
-        resetDashLinks();
+        clearGrowSimSpec();
         gameState = Engine.generateRandomValidState();
         renderAll();
       });

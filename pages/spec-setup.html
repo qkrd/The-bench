@@ -183,6 +183,9 @@
         }
 
         function goToDashboard(specPayload) {
+          try {
+            sessionStorage.removeItem("hw_grow_sim_spec_" + userId);
+          } catch (_err) {}
           sessionStorage.setItem("hw_active_spec_" + userId, JSON.stringify(specPayload));
           window.location.href =
             "dashboard.html?id=" + encodeURIComponent(userId) + "&name=" + encodeURIComponent(userName);
@@ -215,12 +218,36 @@
           });
 
           ramSelect.innerHTML = "";
-          (rec.ramOptions || [8, 16, 32, 64]).forEach((gb) => {
+          const ramChoices = rec.ramOptions || [8, 16, 32, 64];
+          ramChoices.forEach((gb) => {
             const opt = document.createElement("option");
             opt.value = String(gb);
             opt.textContent = gb + " GB";
             ramSelect.appendChild(opt);
           });
+
+          const targetRam = Number(detected && detected.ramGb) || 16;
+          const closestRam = ramChoices.reduce((prev, curr) =>
+            Math.abs(curr - targetRam) < Math.abs(prev - targetRam) ? curr : prev
+          );
+          ramSelect.value = String(closestRam);
+
+          const cpuInput = document.getElementById("input-cpu-custom");
+          const gpuInput = document.getElementById("input-gpu-custom");
+          if (cpuInput && !cpuInput.value && cpuSelect.options.length > 0) {
+            cpuInput.value = cpuSelect.value;
+            const firstCpuOpt = cpuSelect.options[0];
+            if (firstCpuOpt && firstCpuOpt.dataset.threads) {
+              document.getElementById("input-cpu-threads").value = firstCpuOpt.dataset.threads;
+            }
+          }
+          if (gpuInput && !gpuInput.value && gpuSelect.options.length > 0) {
+            gpuInput.value = gpuSelect.value;
+            const firstGpuOpt = gpuSelect.options[0];
+            if (firstGpuOpt && firstGpuOpt.dataset.vram) {
+              document.getElementById("input-gpu-vram").value = firstGpuOpt.dataset.vram;
+            }
+          }
         }
 
         function applySpecToForm(spec, sourceType) {

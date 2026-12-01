@@ -2332,6 +2332,11 @@ body.landing-page footer.page-footer {
     font-size: 1.18rem;
   }
 
+  body.landing-page .hero-subline.is-logged-in {
+    margin-top: 22px;
+    padding: 14px 28px;
+  }
+
   body.landing-page .minimal-corner-bar .pill-btn,
   body.landing-page .minimal-corner-bar .user-pill {
     padding: 10px 22px;
@@ -2373,6 +2378,11 @@ body.landing-page footer.page-footer {
 
   body.landing-page .hero-subline {
     font-size: 1.44rem;
+  }
+
+  body.landing-page .hero-subline.is-logged-in {
+    margin-top: 30px;
+    padding: 18px 34px;
   }
 
   body.landing-page .minimal-corner-bar {
@@ -2483,4 +2493,225 @@ ol.dxdiag-steps li.dxdiag-step-item:focus-visible {
   font-weight: 700;
   color: var(--보조글자색, #475569);
   text-align: center;
+}
+
+/* ==========================================================================
+   메인 페이지 동적 로그인 환영 배너 (.hero-subline.is-logged-in)
+   ========================================================================== */
+@keyframes heroWelcomePop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcomeDotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+
+.hero-subline.is-logged-in {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(92vw, 960px);
+  margin-top: 14px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 2.5px solid var(--테두리색, #1e293b);
+  background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+  color: var(--글자색, #1e293b);
+  box-shadow: 0 4px 0 var(--테두리색, #1e293b);
+  font-weight: 800;
+  animation: heroWelcomePop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.welcome-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid var(--테두리색, #1e293b);
+  flex-shrink: 0;
+  animation: welcomeDotPulse 1.8s ease-in-out infinite;
+}
+
+.welcome-user-name {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--arcade-yellow, #facc15);
+  border: 2px solid var(--테두리색, #1e293b);
+  font-weight: 900;
+  color: #0f172a;
+}
+
+@media (max-width: 640px) {
+  body.landing-page .hero-subline.is-logged-in {
+    margin-top: 10px;
+  }
+}
+
+/* ==========================================================================
+   Compare 탭 VS MAINSTREAM 설명 카드 & 가이드 모달 (dashboard.html)
+   ========================================================================== */
+.summary-stat-box.is-clickable {
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+
+.summary-stat-box.is-clickable:hover {
+  transform: translateY(-2px);
+  background: var(--arcade-surface-alt, #fffbeb);
+  box-shadow: 0 5px 0 var(--테두리색, #1e293b);
+}
+
+.summary-stat-box.is-clickable:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--테두리색, #1e293b);
+}
+
+.summary-stat-box.is-clickable:focus-visible {
+  outline: 2.5px solid var(--주색, #0284c7);
+  outline-offset: 2px;
+}
+
+.summary-stat-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.postit-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 2px 0 rgba(30, 41, 59, 0.25));
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.summary-stat-box.is-clickable:hover .postit-cue {
+  transform: rotate(-5deg) scale(1.12);
+  filter: drop-shadow(0 3px 0 rgba(30, 41, 59, 0.35));
+}
+
+.modal-card.mainstream-modal-card {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px 26px 26px;
+  border-radius: 4px 4px 28px 4px;
+  border: 3px solid var(--테두리색, #1e293b);
+  background: linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 100%);
+  box-shadow: 0 10px 0 rgba(30, 41, 59, 0.92), 0 18px 34px rgba(15, 23, 42, 0.28);
+  transform: rotate(-0.6deg);
+}
+
+.modal-card.mainstream-modal-card::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 112px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1.5px dashed rgba(30, 41, 59, 0.3);
+  pointer-events: none;
+}
+
+.modal-card.mainstream-modal-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #fde047 0 50%, rgba(30, 41, 59, 0.18) 50% 100%);
+  border-top: 2.5px solid var(--테두리색, #1e293b);
+  border-left: 2.5px solid var(--테두리색, #1e293b);
+  border-top-left-radius: 6px;
+  pointer-events: none;
+}
+
+.mainstream-my-summary {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 2px dashed var(--테두리색, #1e293b);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--글자색, #1e293b);
+}
+
+.mainstream-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mainstream-guide-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(30, 41, 59, 0.22);
+  background: rgba(255, 255, 255, 0.76);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.mainstream-ratio-badge {
+  flex-shrink: 0;
+  min-width: 92px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--테두리색, #1e293b);
+  background: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-align: center;
+  color: #0f172a;
+}
+
+.mainstream-ratio-badge.is-mid {
+  background: #e0f2fe;
+}
+
+.mainstream-ratio-badge.is-high {
+  background: #dcfce7;
+}
+
+.mainstream-ratio-badge.is-top {
+  background: #f3e8ff;
+}
+
+.mainstream-ratio-badge.is-low {
+  background: #ffe4e6;
 }

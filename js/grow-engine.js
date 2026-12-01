@@ -453,17 +453,23 @@
       var sortedGaming = gamingTiers.slice().sort(function (a, b) {
         return (a.minTotalScore || 0) - (b.minTotalScore || 0);
       });
+      var bestIdx = 0;
       for (var g = sortedGaming.length - 1; g >= 0; g--) {
         var gt = sortedGaming[g];
         if (
           totalScore >= (gt.minTotalScore || 0) &&
-          gpuScore >= (gt.minGpuScore || 0) &&
-          ramGb >= (gt.minRamGb || 0)
+          gpuScore >= (gt.minGpuScore || 0)
         ) {
-          return gt;
+          bestIdx = g;
+          break;
         }
       }
-      return sortedGaming[0];
+      if (ramGb < 8) {
+        bestIdx = Math.max(0, bestIdx - 2);
+      } else if (ramGb < 16 && bestIdx >= 4) {
+        bestIdx = Math.max(0, bestIdx - 1);
+      }
+      return sortedGaming[bestIdx];
     }
 
     if (Array.isArray(tiers) && tiers.length > 0) {

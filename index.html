@@ -43,7 +43,7 @@
             </button>
           </nav>
 
-          <p class="hero-subline" id="hero-subline">로그인 후 내 PC 사양을 입력해 GROW 게임과 벤치마크를 체험하세요.</p>
+          <p class="hero-subline" id="hero-subline">로그인 후 내 PC 사양을 입력해 미니게임과 벤치마크를 체험하세요.</p>
         </section>
       </main>
 
@@ -258,7 +258,7 @@
           } catch (e) {}
         }
 
-        function refreshAuthUI() {
+        function refreshAuthUI(customMessage) {
           const user = getLoggedInUser();
           const loggedIn = Boolean(user);
           homeUserBadge.classList.toggle("is-hidden", !loggedIn);
@@ -268,12 +268,30 @@
 
           if (loggedIn) {
             const displayName = user.name || user.id;
+            const loginLabel = user.provider === "google" ? (user.name || user.id) : (user.id || user.name);
             homeUserBadge.textContent = "접속자: " + displayName;
             if (heroSubline) {
-              heroSubline.textContent = displayName + "님 환영합니다! 아래 버튼을 눌러 벤치마킹 스펙 입력 페이지로 이동하세요.";
+              heroSubline.classList.remove("is-logged-in");
+              void heroSubline.offsetWidth;
+              heroSubline.classList.add("is-logged-in");
+              heroSubline.textContent = "";
+
+              const dotEl = document.createElement("span");
+              dotEl.className = "welcome-live-dot";
+              dotEl.setAttribute("aria-hidden", "true");
+
+              const nameChip = document.createElement("span");
+              nameChip.className = "welcome-user-name";
+              nameChip.textContent = loginLabel;
+
+              const textEl = document.createElement("span");
+              textEl.textContent = customMessage || "님 환영합니다! 아래 버튼을 눌러 벤치마킹 스펙 입력 페이지로 이동하세요.";
+
+              heroSubline.append(dotEl, nameChip, textEl);
             }
           } else if (heroSubline) {
-            heroSubline.textContent = "로그인 또는 회원가입 후 내 PC 사양을 입력해 GROW 게임과 벤치마크를 체험하세요.";
+            heroSubline.classList.remove("is-logged-in");
+            heroSubline.textContent = "로그인 또는 회원가입 후 내 PC 사양을 입력해 미니게임과 벤치마크를 체험하세요.";
           }
         }
 
@@ -339,6 +357,13 @@
         }
 
         logoutBtn.addEventListener("click", () => {
+          const prevUser = getLoggedInUser();
+          if (prevUser && prevUser.id) {
+            try {
+              sessionStorage.removeItem("hw_grow_sim_spec_" + prevUser.id);
+              sessionStorage.removeItem("hw_active_spec_" + prevUser.id);
+            } catch (_err) {}
+          }
           clearLoggedInUser();
           refreshAuthUI();
         });
@@ -415,12 +440,7 @@
           if (!oauthRes || !oauthRes.handled) return;
           if (oauthRes.ok && oauthRes.user) {
             setLoggedInUser(oauthRes.user);
-            refreshAuthUI();
-            if (heroSubline) {
-              heroSubline.textContent =
-                (oauthRes.user.name || oauthRes.user.id) +
-                "님 Google 로그인 완료! 아래 버튼을 눌러 스펙 입력 페이지로 이동하세요.";
-            }
+            refreshAuthUI("님 Google 로그인 완료! 아래 버튼을 눌러 스펙 입력 페이지로 이동하세요.");
           } else if (oauthRes.error) {
             openLoginModal(oauthRes.error);
           }
