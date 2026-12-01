@@ -1,7 +1,7 @@
 # Supabase 연동 가이드
 
 이 프로젝트는 Supabase REST API를 통해 회원 정보(`app_users`)와 사용자별 PC 사양(`user_specs`)을 저장합니다.  
-Supabase가 아직 연결되지 않은 상태에서도 브라우저 `localStorage` 기반 로컬 폴백과 공용 계정(`admin` / `admin`)으로 바로 동작합니다.
+Supabase가 아직 연결되지 않은 상태에서도 브라우저 `localStorage` 기반 로컬 폴백으로 동작합니다.
 
 ## 1. Supabase 프로젝트 생성
 
@@ -16,7 +16,7 @@ Supabase가 아직 연결되지 않은 상태에서도 브라우저 `localStorag
 3. **Run** 버튼을 눌러 실행합니다. (`Success. No rows returned` 또는 정상 완료 메시지가 표시됩니다.)
 4. 왼쪽 메뉴의 **Table Editor**에서 `app_users`, `user_specs` 테이블이 생성되었는지 확인합니다.
 
-> 참고: `schema.sql`에는 데모용 RLS(Row Level Security) 정책과 기본 `admin` 계정 시드가 포함되어 있으며, 여러 번 실행해도 안전합니다.
+> 참고: `schema.sql`에는 데모용 RLS(Row Level Security) 정책이 포함되어 있으며, 여러 번 실행해도 안전합니다.
 
 ## 3. URL 및 Anon Key 확인
 

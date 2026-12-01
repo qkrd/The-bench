@@ -72,14 +72,3 @@ create policy "demo_user_specs_update"
   to anon, authenticated
   using (true)
   with check (true);
-
--- 5. 기본 데모 공용 계정 (admin / admin) 시드
--- sha256('admin') = 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
-insert into public.app_users (user_id, name, email, password_hash)
-values (
-  'admin',
-  'admin',
-  'admin@localhost',
-  '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918'
-)
-on conflict (user_id) do nothing;

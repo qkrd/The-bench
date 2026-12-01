@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="2단계: 실행 창에 dxdiag 입력 후 확인 클릭">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#fef9ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" rx="18" fill="url(#bg2)" stroke="#1e293b" stroke-width="4"/>
+  <rect x="24" y="20" width="112" height="28" rx="14" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="80" y="39" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="900" fill="#0f172a">STEP 2 / 3</text>
+  <text x="152" y="40" font-family="sans-serif" font-size="18" font-weight="900" fill="#1e293b">실행 창에 dxdiag 입력 후 확인</text>
+
+  <!-- Large Windows Run Dialog -->
+  <rect x="90" y="76" width="460" height="202" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="90" y="76" width="460" height="38" rx="11" fill="#1e293b"/>
+  <text x="114" y="100" font-family="sans-serif" font-size="15" font-weight="800" fill="#ffffff">실행</text>
+  <text x="526" y="101" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="900" fill="#94a3b8">×</text>
+
+  <rect x="114" y="130" width="38" height="38" rx="8" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+  <text x="133" y="155" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#0284c7">▶</text>
+  <text x="166" y="146" font-family="sans-serif" font-size="13" font-weight="700" fill="#475569">열 프로그램, 폴더, 문서 또는 인터넷 리소스 이름을 입력</text>
+  <text x="166" y="164" font-family="sans-serif" font-size="13" font-weight="700" fill="#475569">하면 Windows에서 해당 리소스를 엽니다.</text>
+
+  <text x="116" y="198" font-family="sans-serif" font-size="14" font-weight="800" fill="#1e293b">열기(O):</text>
+  <rect x="176" y="176" width="346" height="34" rx="8" fill="#fef9c3" stroke="#0284c7" stroke-width="3"/>
+  <text x="190" y="199" font-family="monospace" font-size="18" font-weight="900" fill="#0f172a">dxdiag</text>
+
+  <!-- Highlighted OK Button -->
+  <rect x="330" y="226" width="90" height="34" rx="8" fill="#34d399" stroke="#1e293b" stroke-width="3"/>
+  <text x="375" y="248" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#0f172a">확인</text>
+  <rect x="432" y="226" width="90" height="34" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="477" y="248" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#64748b">취소</text>
+
+  <!-- Callout badge -->
+  <rect x="406" y="152" width="116" height="24" rx="12" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+  <text x="464" y="168" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="900" fill="#1e293b">영문 소문자 입력!</text>
+
+  <text x="320" y="312" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#334155">영어로 dxdiag 를 적고 [Enter] 또는 [확인] 버튼을 누르세요</text>
+</svg>

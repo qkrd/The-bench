@@ -451,34 +451,35 @@
     };
 
     var rows = [userRow];
-    var topCpus = cpus.slice(0, 3);
-    var topGpus = gpus.slice(0, 2);
+    var referenceCombos = [
+      { badge: "플래그십 기준", cpuRatio: 0, gpuRatio: 0 },
+      { badge: "4K 하이엔드", cpuRatio: 0.08, gpuRatio: 0.06 },
+      { badge: "QHD 하이엔드", cpuRatio: 0.22, gpuRatio: 0.2 },
+      { badge: "주류 게이밍", cpuRatio: 0.48, gpuRatio: 0.48 },
+      { badge: "입문 게이밍", cpuRatio: 0.78, gpuRatio: 0.78 }
+    ];
 
-    for (var i = 0; i < topCpus.length; i++) {
-      var c = topCpus[i];
+    var seenCombos = Object.create(null);
+    for (var i = 0; i < referenceCombos.length; i++) {
+      if (cpus.length === 0 || gpus.length === 0) break;
+      var specPair = referenceCombos[i];
+      var cIdx = Math.min(cpus.length - 1, Math.round((cpus.length - 1) * specPair.cpuRatio));
+      var gIdx = Math.min(gpus.length - 1, Math.round((gpus.length - 1) * specPair.gpuRatio));
+      var c = cpus[cIdx];
+      var g = gpus[gIdx];
+      var comboKey = c.id + "|" + g.id;
+      if (seenCombos[comboKey]) continue;
+      seenCombos[comboKey] = true;
+
       rows.push({
-        label: c.name,
-        badge: "CPU · " + tierBadge(c.tier),
+        label: c.name + " + " + g.name,
+        badge: specPair.badge,
         isUser: false,
         cores: c.cores,
         threads: c.threads,
-        cacheOrVram: c.cacheMb + "MB L3",
+        cacheOrVram: "L3 " + (c.cacheMb || 0) + "MB / VRAM " + (g.vramGb || 0) + "GB",
         boostGhz: c.boostGhz,
-        score: c.score
-      });
-    }
-
-    for (var j = 0; j < topGpus.length; j++) {
-      var g = topGpus[j];
-      rows.push({
-        label: g.name,
-        badge: "GPU · " + tierBadge(g.tier),
-        isUser: false,
-        cores: "-",
-        threads: "-",
-        cacheOrVram: g.vramGb + "GB VRAM",
-        boostGhz: g.boostGhz,
-        score: g.score
+        score: Math.round((c.score || 0) * 0.4 + (g.score || 0) * 0.6)
       });
     }
 

@@ -290,9 +290,6 @@
     if (!name || !id || !email || !password) {
       return { ok: false, user: null, mode: mode, error: "모든 회원 정보를 입력해 주세요." };
     }
-    if (id === "admin") {
-      return { ok: false, user: null, mode: mode, error: "admin은 공용 계정 아이디로 사용할 수 없습니다." };
-    }
 
     var passwordHash = await hashPassword(password);
 
@@ -360,16 +357,6 @@
       return { ok: false, user: null, mode: mode, error: "아이디와 비밀번호를 입력해 주세요." };
     }
 
-    // 공용 데모 계정은 Supabase 연결 여부와 무관하게 항상 허용
-    if (id === "admin" && password === "admin") {
-      return {
-        ok: true,
-        user: { id: "admin", name: "admin", email: "admin@localhost" },
-        mode: mode,
-        error: null
-      };
-    }
-
     var passwordHash = await hashPassword(password);
 
     if (mode === "supabase") {
@@ -410,7 +397,7 @@
         ok: false,
         user: null,
         mode: "local",
-        error: "아이디 또는 비밀번호가 올바르지 않습니다. (admin / admin)"
+        error: "아이디 또는 비밀번호가 올바르지 않습니다."
       };
     }
 

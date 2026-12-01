@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="3단계: DirectX 진단 도구에서 모든 정보 저장 후 파일 업로드">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#fef9ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" rx="18" fill="url(#bg3)" stroke="#1e293b" stroke-width="4"/>
+  <rect x="24" y="20" width="112" height="28" rx="14" fill="#34d399" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="80" y="39" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="900" fill="#0f172a">STEP 3 / 3</text>
+  <text x="152" y="40" font-family="sans-serif" font-size="18" font-weight="900" fill="#1e293b">[모든 정보 저장] 후 DxDiag.txt 올리기</text>
+
+  <!-- DirectX Window -->
+  <rect x="44" y="68" width="340" height="212" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="44" y="68" width="340" height="32" rx="10" fill="#1e293b"/>
+  <text x="60" y="89" font-family="sans-serif" font-size="13" font-weight="800" fill="#ffffff">DirectX 진단 도구</text>
+
+  <!-- Fake Tabs -->
+  <rect x="58" y="108" width="54" height="22" rx="5" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+  <text x="85" y="123" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#1e293b">시스템</text>
+  <rect x="116" y="108" width="66" height="22" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="149" y="123" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#64748b">디스플레이</text>
+  <rect x="186" y="108" width="54" height="22" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="213" y="123" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#64748b">소리</text>
+
+  <!-- System Info Area -->
+  <rect x="58" y="136" width="312" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="72" y="158" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">프로세서: Intel / AMD CPU...</text>
+  <text x="72" y="178" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">메모리: 16384MB RAM</text>
+  <text x="72" y="198" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">그래픽: NVIDIA / AMD / Intel...</text>
+
+  <!-- Highlighted Save All Information Button -->
+  <rect x="172" y="232" width="136" height="34" rx="8" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+  <text x="240" y="254" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="900" fill="#1e293b">모든 정보 저장(S)...</text>
+  <rect x="314" y="232" width="56" height="34" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="342" y="254" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#64748b">종료</text>
+
+  <!-- Arrow to file -->
+  <path d="M398 180 H434 M424 170 L436 180 L424 190" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Saved DxDiag.txt card -->
+  <rect x="452" y="96" width="144" height="156" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <rect x="488" y="114" width="72" height="84" rx="8" fill="#dbeafe" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M500 136 H548 M500 150 H548 M500 164 H536" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+  <rect x="476" y="210" width="96" height="26" rx="13" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="524" y="227" text-anchor="middle" font-family="monospace" font-size="12" font-weight="900" fill="#0f172a">DxDiag.txt</text>
+
+  <text x="320" y="312" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#334155">[모든 정보 저장] 으로 저장한 DxDiag.txt 파일을 아래 박스에 드래그하세요</text>
+</svg>

@@ -708,7 +708,7 @@ button:focus-visible {
 .spectrum-bar.user-highlight {
   outline: 2.5px solid #1e293b;
   outline-offset: 0;
-  box-shadow: 0 -3px 0 #facc15;
+  box-shadow: 0 -3px 0 #1e293b;
 }
 
 .chart-legend {
@@ -2233,4 +2233,254 @@ footer.page-footer {
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+/* ==========================================================================
+   메인 랜딩 화면 해상도 대응 (Full Viewport without Overflow)
+   ========================================================================== */
+body.landing-page {
+  padding: clamp(16px, 2.4vh, 36px) clamp(20px, 3.2vw, 56px);
+  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.landing-page .landing-shell {
+  width: 100%;
+  max-width: min(100%, 1440px);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.landing-page .minimal-corner-bar {
+  margin-bottom: 0;
+  gap: 10px;
+}
+
+body.landing-page main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 16px 0;
+}
+
+body.landing-page .hero-stage {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+body.landing-page .hero-logo-wrap {
+  width: min(86vw, 820px);
+  margin-bottom: 28px;
+}
+
+body.landing-page .hero-logo {
+  max-height: 36vh;
+  object-fit: contain;
+}
+
+body.landing-page #start-spec-btn {
+  padding: 14px 30px;
+  font-size: 1.08rem;
+}
+
+body.landing-page .hero-subline {
+  font-size: 1rem;
+}
+
+body.landing-page footer.page-footer {
+  margin-top: 0;
+  padding-top: 14px;
+}
+
+@media (min-width: 1680px) {
+  body.landing-page .landing-shell {
+    max-width: 1760px;
+  }
+
+  body.landing-page .hero-logo-wrap {
+    width: min(76vw, 1120px);
+    margin-bottom: 36px;
+  }
+
+  body.landing-page .hero-logo {
+    max-height: 38vh;
+  }
+
+  body.landing-page #start-spec-btn {
+    padding: 18px 42px;
+    font-size: 1.3rem;
+    gap: 11px;
+  }
+
+  body.landing-page #start-spec-btn .pill-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  body.landing-page .hero-subline {
+    font-size: 1.18rem;
+  }
+
+  body.landing-page .minimal-corner-bar .pill-btn,
+  body.landing-page .minimal-corner-bar .user-pill {
+    padding: 10px 22px;
+    font-size: 1rem;
+  }
+
+  body.landing-page footer.page-footer {
+    font-size: 0.96rem;
+    padding-top: 18px;
+  }
+}
+
+@media (min-width: 2300px) {
+  body.landing-page .landing-shell {
+    max-width: 2380px;
+  }
+
+  body.landing-page .hero-logo-wrap {
+    width: min(72vw, 1480px);
+    margin-bottom: 48px;
+  }
+
+  body.landing-page .hero-logo {
+    max-height: 40vh;
+  }
+
+  body.landing-page #start-spec-btn {
+    padding: 24px 56px;
+    font-size: 1.64rem;
+    gap: 14px;
+    border-width: 3.5px;
+    box-shadow: 0 6px 0 var(--테두리색, #1e293b);
+  }
+
+  body.landing-page #start-spec-btn .pill-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  body.landing-page .hero-subline {
+    font-size: 1.44rem;
+  }
+
+  body.landing-page .minimal-corner-bar {
+    gap: 14px;
+  }
+
+  body.landing-page .minimal-corner-bar .pill-btn,
+  body.landing-page .minimal-corner-bar .user-pill {
+    padding: 13px 28px;
+    font-size: 1.22rem;
+  }
+
+  body.landing-page footer.page-footer {
+    font-size: 1.14rem;
+    padding-top: 22px;
+  }
+}
+
+@media (max-height: 620px), (max-width: 640px) {
+  body.landing-page {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  body.landing-page .hero-logo {
+    max-height: none;
+  }
+}
+
+/* ==========================================================================
+   DirectX 가이드 클릭 항목 & 이미지 미리보기 모달 (spec-setup.html)
+   ========================================================================== */
+ol.dxdiag-steps {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: dxdiag-step;
+}
+
+ol.dxdiag-steps li.dxdiag-step-item {
+  counter-increment: dxdiag-step;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 2px solid rgba(30, 41, 59, 0.16);
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.08s ease;
+}
+
+ol.dxdiag-steps li.dxdiag-step-item::before {
+  content: counter(dxdiag-step) ".";
+  font-weight: 900;
+  color: var(--주색, #0284c7);
+  flex-shrink: 0;
+}
+
+ol.dxdiag-steps li.dxdiag-step-item:hover {
+  border-color: var(--테두리색, #1e293b);
+  background: var(--arcade-surface-alt, #fffbeb);
+  transform: translateY(-1px);
+}
+
+ol.dxdiag-steps li.dxdiag-step-item:focus-visible {
+  outline: 2.5px solid var(--주색, #0284c7);
+  outline-offset: 2px;
+}
+
+.dxdiag-step-text {
+  flex: 1 1 auto;
+}
+
+.dxdiag-step-pill {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--테두리색, #1e293b);
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.modal-card.dxdiag-guide-modal-card {
+  width: min(100%, 680px);
+}
+
+.dxdiag-guide-img-wrap {
+  border: 2.5px solid var(--테두리색, #1e293b);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafc;
+  margin-bottom: 12px;
+}
+
+.dxdiag-guide-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dxdiag-guide-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--보조글자색, #475569);
+  text-align: center;
 }

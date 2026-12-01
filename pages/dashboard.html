@@ -19,7 +19,7 @@
         <div class="top-actions">
           <span id="user-badge" class="user-pill">접속 중</span>
           <button type="button" class="box-btn small is-hidden" id="toggle-grow-spec-btn">내 PC 스펙 보기</button>
-          <a href="grow.html" class="box-btn primary small" id="go-grow-link">GROW 게임</a>
+          <a href="grow.html" class="box-btn primary small" id="go-grow-link">미니게임</a>
           <a href="spec-setup.html" class="box-btn small" id="go-setup-link">스펙 다시 가져오기</a>
         </div>
       </header>
@@ -245,9 +245,9 @@
                 </div>
 
                 <div class="chart-legend" aria-label="막대 색상 기준">
-                  <span class="legend-item"><span class="legend-swatch" style="background: #38bdf8;"></span>상위 (+15%↑)</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background: #34d399;"></span>동급 (±15%)</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background: #e040fb;"></span>내 PC</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background: #e040fb;"></span>상위 (+15%↑)</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background: #38bdf8;"></span>동급 (±15%)</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background: #34d399;"></span>내 PC</span>
                   <span class="legend-item"><span class="legend-swatch" style="background: #64748b;"></span>하위 (-15%↓)</span>
                 </div>
 
@@ -326,8 +326,8 @@
         const SLICE_COLORS = ["#e040fb", "#38bdf8", "#10b981", "#f59e0b", "#64748b"];
 
         const params = new URLSearchParams(window.location.search);
-        const userId = params.get("id") || "admin";
-        const userName = params.get("name") || userId;
+        const userId = params.get("id") || "guest";
+        const userName = params.get("name") || (params.get("id") ? userId : "게스트");
         document.getElementById("user-badge").textContent = "접속자: " + userName;
         document.getElementById("go-grow-link").href =
           "grow.html?id=" + encodeURIComponent(userId) + "&name=" + encodeURIComponent(userName);
@@ -490,13 +490,13 @@
             let barColor = "#64748b";
             let tierTag = "하위";
             if (isUser) {
-              barColor = "#e040fb";
+              barColor = "#34d399";
               tierTag = "내 PC";
             } else if (item.score > userScore * 1.15) {
-              barColor = "#38bdf8";
+              barColor = "#e040fb";
               tierTag = isTop15Anchor ? "상위 15% 기준" : "상위";
             } else if (item.score >= userScore * 0.85) {
-              barColor = "#34d399";
+              barColor = "#38bdf8";
               tierTag = "동급";
             }
 
@@ -597,7 +597,8 @@
           const tierLabelEl = document.getElementById("bento-tier-label");
           tierLabelEl.textContent = analysis.tier ? analysis.tier.label : "게이밍 PC";
           tierLabelEl.title = analysis.tier && analysis.tier.reason ? analysis.tier.reason : "";
-          const tierRankPrefix = analysis.tier && analysis.tier.rank ? "Tier " + analysis.tier.rank + "/10 · " : "";
+          const displayTierNum = analysis.tier && analysis.tier.rank ? (11 - Number(analysis.tier.rank)) : null;
+          const tierRankPrefix = displayTierNum ? "Tier " + displayTierNum + "/10 · " : "";
           document.getElementById("bento-target-res").textContent =
             tierRankPrefix + "권장 해상도: " + (analysis.tier && analysis.tier.targetRes ? analysis.tier.targetRes : "1080p");
           document.getElementById("bento-spec-summary").textContent =
@@ -1016,7 +1017,7 @@
               }
               if (toggleGrowBtn) {
                 if (growSimSpec) {
-                  toggleGrowBtn.textContent = "GROW 최종 빌드 보기";
+                  toggleGrowBtn.textContent = "미니게임 최종 빌드 보기";
                   toggleGrowBtn.classList.remove("is-hidden");
                 } else {
                   toggleGrowBtn.classList.add("is-hidden");
